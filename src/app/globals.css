@@ -1,0 +1,409 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+@font-face {
+  font-family: Poppins;
+  font-weight: 700;
+  src: url("./assets/fonts/Poppins-Bold.ttf");
+}
+
+@font-face {
+  font-family: Poppins;
+  font-weight: 600;
+  src: url("./assets/fonts/Poppins-SemiBold.ttf");
+}
+
+@font-face {
+  font-family: Poppins;
+  font-weight: 500;
+  src: url("./assets/fonts/Poppins-Medium.ttf");
+}
+
+@font-face {
+  font-family: EXO;
+  font-weight: 900;
+  src: url("./assets/fonts/Exo-Black.otf");
+}
+
+@font-face {
+  font-family: EXO;
+  font-weight: 600;
+  src: url("./assets/fonts/Exo-SemiBold.otf");
+}
+
+@font-face {
+  font-family: EXO;
+  font-weight: 500;
+  src: url("./assets/fonts/Exo-Medium.otf");
+}
+
+@font-face {
+  font-family: EXO;
+  font-weight: 400;
+  src: url("./assets/fonts/Exo-Regular.otf");
+}
+
+@font-face {
+  font-family: EXO;
+  font-weight: 200;
+  src: url("./assets/fonts/Exo-ExtraLight.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 900;
+  src: url("./assets/fonts/Exo2-Black.otf");
+}
+
+@font-face {
+  font-family: EXO2Itaic;
+  font-weight: 900;
+  src: url("./assets/fonts/Exo2-BlackItalic.otf");
+}
+
+@font-face {
+  font-family: EXO2Itaic;
+  font-weight: 800;
+  src: url("./assets/fonts/Exo2-ExtraBoldItalic.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 800;
+  src: url("./assets/fonts/Exo2-ExtraBold.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 700;
+  src: url("./assets/fonts/Exo2-Bold.otf");
+}
+
+@font-face {
+  font-family: EXO2Itaic;
+  font-weight: 700;
+  src: url("./assets/fonts/Exo2-BoldItalic.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 600;
+  src: url("./assets/fonts/Exo-SemiBold.otf");
+}
+
+@font-face {
+  font-family: EXO2Itaic;
+  font-weight: 600;
+  src: url("./assets/fonts/Exo2-SemiBoldItalic.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 400;
+  src: url("./assets/fonts/Exo2-Regular.otf");
+}
+
+@font-face {
+  font-family: EXO2Itaic;
+  font-weight: 300;
+  src: url("./assets/fonts/Exo2-LightItalic.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 300;
+  src: url("./assets/fonts/Exo2-Light.otf");
+}
+
+@font-face {
+  font-family: Kavoon;
+  font-weight: 400;
+  src: url("./assets/fonts/Kavoon-Regular.ttf");
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input {
+  user-select: auto;
+  -webkit-user-select: auto;
+  /* 兼容 Safari */
+  pointer-events: auto;
+}
+
+.text_shadow {
+  /* box-shadow: inset 1px 1px 1px #b8b6b6; */
+  text-shadow: 2px 2px 1px #b8b6b6;
+}
+
+.btn_shadow {
+  box-shadow: 4px 4px 0px 0px #0d0c00;
+}
+
+.guide_tip_shadow {
+  text-shadow: 0px 0px 26px #afd1ed;
+}
+
+.loading-shadow {
+  text-shadow: 1px 1px 10px #ffda00;
+}
+
+.quack-shadow {
+  text-shadow: 2px 0px 1px black;
+}
+
+.airdrop {
+  color: white;
+  text-shadow:
+    -3px -3px 0 #0d0c00,
+    3px -3px 0 #0d0c00,
+    -3px 3px 0 #0d0c00,
+    3px 3px 0 #0d0c00;
+}
+
+.countdown {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid #ffffff14;
+  backdrop-filter: blur(8px);
+}
+
+.notic {
+  text-shadow:
+    -3px -3px 0 #0d0c00,
+    3px -3px 0 #0d0c00,
+    -3px 3px 0 #0d0c00,
+    3px 3px 0 #0d0c00;
+}
+
+.container {
+  overflow-y: auto;
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* Internet Explorer 10+ */
+}
+
+.container::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Opera */
+}
+
+@keyframes treeFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateZ(0) scale(1.5);
+    left: -50%;
+  }
+
+  1% {
+    opacity: 0;
+    transform: translateZ(0) scale(1.5);
+    left: -50%;
+  }
+
+  55% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateZ(0) scale(0.05);
+    left: 49%;
+  }
+}
+
+@keyframes treeFromRight {
+  0% {
+    opacity: 0;
+    transform: translateZ(0) scale(1.5);
+    right: -50%;
+  }
+
+  1% {
+    opacity: 0;
+    transform: translateZ(0) scale(1.5);
+    right: -50%;
+  }
+
+  55% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateZ(0) scale(0.05);
+    right: 49%;
+  }
+}
+
+.particle-pwe-btn {
+  display: none;
+}
+
+.border-text {
+  color: white;
+  text-shadow:
+    -2px -2px 0 black,
+    2px -2px 0 black,
+    -2px 2px 0 black,
+    2px 2px 0 black;
+}
+
+.tab_shadow {
+  box-shadow: 3px 3px 0px 0px black;
+}
+
+.event_bg {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rank_border {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.event_item {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.spin_item {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.notice_item {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.home_item {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.notice {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* tomo */
+.tomo-social {
+  display: none;
+}
+
+.iso_item {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+}
+
+.iso_detail_item {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+}
+
+.tooltip-box::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 2.5rem;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent #fff transparent;
+}
+
+.airAssets {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+}
+
+.CheckItem {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid #ffffff14;
+}
+
+.flash-button {
+  position: relative;
+  overflow: hidden;
+  animation: scalc 2s ease-out infinite;
+}
+
+.flash-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 20%;
+  height: 100%;
+  background-color: white;
+  transform: skewX(15deg);
+  animation: flash 3s ease-out infinite;
+}
+
+@keyframes flash {
+  0% {
+    opacity: 1;
+    left: -120%;
+  }
+
+  20% {
+    left: 100%;
+  }
+
+  21% {
+    left: -120%;
+    opacity: 0;
+  }
+
+  100% {
+    left: -120%;
+  }
+}
+
+@keyframes scalc {
+  0% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 0.96;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+.boost {
+  border: 1px solid;
+  border-image-source: linear-gradient(92.19deg, #ffda00 0%, #ff6003 100%);
+}

@@ -87,3 +87,106 @@ export interface LinkItemType {
 export function useLinkList() {
   return useSWR<LinkListType>(["/airdrop/wallet/bind/address/all"]);
 }
+export interface ExchangeType {
+  exchangeTypeId: number;
+  exchangeTypeName: "okx" | "bybit";
+  exchangeTypeIcon: string;
+  exchangeUniId: string;
+  exchangeWallet: string;
+}
+export function useExchangeList() {
+  const { withdrawalList, setWithdrawalList } = useAirdrop();
+  const res = useSWR<ExchangeType[]>(["/airdrop/exchange/wallet/bind/list"]);
+  const { data } = res;
+  useEffect(() => {
+    if (data) {
+      const newWithdrawalList = withdrawalList;
+      data.map((item) => {
+        if (newWithdrawalList[item.exchangeTypeName]?.name) {
+          newWithdrawalList[item.exchangeTypeName].address =
+            item.exchangeWallet;
+          newWithdrawalList[item.exchangeTypeName].id = item.exchangeUniId;
+          newWithdrawalList[item.exchangeTypeName].typeId = item.exchangeTypeId;
+        }
+      });
+      setWithdrawalList(newWithdrawalList);
+    }
+  }, [data]);
+  return res;
+}
+export function useBindExchange() {
+  return useSWRMutation<
+    boolean,
+    any,
+    string,
+    { wallet: string; type: number; exchangeUniId: string }
+  >(
+    "/airdrop/exchange/wallet/bind",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+}
+export function useUpdataExchange() {
+  return useSWRMutation<
+    boolean,
+    any,
+    string,
+    { wallet: string; type: number; exchangeUniId: string }
+  >(
+    "/airdrop/exchange/wallet/update",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+}
+export interface AirdropDetailType {
+  unclaimed: {
+    total: number;
+    claimable: number;
+    available_at_public: number;
+  };
+  claimed: {
+    total: number;
+    claimed_list: ClaimedItem[];
+  };
+}
+interface ClaimedItem {
+  claimName: string;
+  claimTotal: number;
+}
+export function useAirdropDetail() {
+  const { setWithdrawalNum, setStakeNum } = useAirdrop();
+  const res = useSWR<AirdropDetailType>(["/airdrop/claim/info"]);
+  const { data } = res;
+  useEffect(() => {
+    setWithdrawalNum(0);
+    if (data) {
+      setWithdrawalNum(data.unclaimed.claimable);
+      setStakeNum(data.unclaimed.available_at_public);
+    }
+  }, [data]);
+  return res;
+}
+export function useStakeAirdrop() {
+  return useSWRMutation<boolean, any, string, {}>(
+    "/airdrop/staking",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+}
+export function useCollectAirdrop() {
+  return useSWRMutation<boolean, any, string, { collectType: number }>(
+    "/airdrop/collect",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+}
+export function useClaimAirdrop() {
+  return useSWRMutation<
+    boolean,
+    any,
+    string,
+    { collectType: number; airdropAddress: string }
+  >(
+    "/airdrop/collect",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+}
+export function useIsClaim() {
+  return useSWR<boolean>(["/airdrop/claimed/is/chain"]);
+}

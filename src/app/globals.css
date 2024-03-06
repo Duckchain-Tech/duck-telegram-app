@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+@font-face {
+  font-family: Poppins;
+  font-weight: 700;
+  src: url("./assets/fonts/Poppins-Bold.ttf");
+}
+
+@font-face {
+  font-family: Poppins;
+  font-weight: 600;
+  src: url("./assets/fonts/Poppins-SemiBold.ttf");
+}
+
+@font-face {
+  font-family: Poppins;
+  font-weight: 500;
+  src: url("./assets/fonts/Poppins-Medium.ttf");
+}
+
+@font-face {
+  font-family: EXO;
+  font-weight: 900;
+  src: url("./assets/fonts/Exo-Black.otf");
+}
+
+@font-face {
+  font-family: EXO;
+  font-weight: 600;
+  src: url("./assets/fonts/Exo-SemiBold.otf");
+}
+
+@font-face {
+  font-family: EXO;
+  font-weight: 500;
+  src: url("./assets/fonts/Exo-Medium.otf");
+}
+
+@font-face {
+  font-family: EXO;
+  font-weight: 400;
+  src: url("./assets/fonts/Exo-Regular.otf");
+}
+
+@font-face {
+  font-family: EXO;
+  font-weight: 200;
+  src: url("./assets/fonts/Exo-ExtraLight.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 900;
+  src: url("./assets/fonts/Exo2-Black.otf");
+}
+
+@font-face {
+  font-family: EXO2Itaic;
+  font-weight: 900;
+  src: url("./assets/fonts/Exo2-BlackItalic.otf");
+}
+
+@font-face {
+  font-family: EXO2Itaic;
+  font-weight: 800;
+  src: url("./assets/fonts/Exo2-ExtraBoldItalic.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 800;
+  src: url("./assets/fonts/Exo2-ExtraBold.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 700;
+  src: url("./assets/fonts/Exo2-Bold.otf");
+}
+
+@font-face {
+  font-family: EXO2Itaic;
+  font-weight: 700;
+  src: url("./assets/fonts/Exo2-BoldItalic.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 600;
+  src: url("./assets/fonts/Exo-SemiBold.otf");
+}
+
+@font-face {
+  font-family: EXO2Itaic;
+  font-weight: 600;
+  src: url("./assets/fonts/Exo2-SemiBoldItalic.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 400;
+  src: url("./assets/fonts/Exo2-Regular.otf");
+}
+
+@font-face {
+  font-family: EXO2Itaic;
+  font-weight: 300;
+  src: url("./assets/fonts/Exo2-LightItalic.otf");
+}
+
+@font-face {
+  font-family: EXO2;
+  font-weight: 300;
+  src: url("./assets/fonts/Exo2-Light.otf");
+}
+
+@font-face {
+  font-family: Kavoon;
+  font-weight: 400;
+  src: url("./assets/fonts/Kavoon-Regular.ttf");
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+

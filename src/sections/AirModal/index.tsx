@@ -42,3 +42,29 @@ function QuackItem({ airData }: { airData: AirType }) {
     </>
   );
 }
+function NftItem({ airData }: { airData: AirType }) {
+  return (
+    <>
+      <p className="text-sm text-white/60 font-normal text-center mb-2">
+        {airData?.nftName} Campaign Rewards
+      </p>
+      <Nft
+        className="w-[12.5rem] h-[12.5rem]"
+        ico={airData.nftUrl}
+        name={airData.nftName}
+        icoClass="w-[10.5rem] h-[10.5rem]"
+        textClass="text-xl"
+      />
+      <p className="text-center   text-xl">{airData?.nftName}</p>
+    </>
+  );
+}
+export default function AirModal({
+  airList,
+}: {
+  airList: AirType[] | undefined;
+}) {
+  const [show, setShow] = useState<boolean>(true);
+
+  const { trigger: collect } = useCollectAir();
+

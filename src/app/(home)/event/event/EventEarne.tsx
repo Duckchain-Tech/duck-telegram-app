@@ -66,3 +66,55 @@ function EarnItem(props: EarnListType) {
     </div>
   );
 }
+function DuckSwiper({ data }: { data: EarnListType[] }) {
+  const router = useRouter();
+
+  return (
+    <div className="w-full overflow-x-auto">
+      <div className="flex  justify-start items-center gap-4 pl-6 container">
+        {data?.map((item, index) => {
+          if (index > 5) return;
+          return <EarnItem key={index} {...item} />;
+        })}
+        <div
+          className={twMerge(
+            "min-w-[7.5rem] h-[3.75rem]  mr-6 border flex items-center border-white/10 rounded-lg  font-semibold  justify-center gap-1  cursor-pointer select-none",
+            data?.length < 5 && "hidden"
+          )}
+          onClick={() => router.push("/earned-rewards")}
+        >
+          <p className="text-sm w-[50%] text-center leading-none">View more</p>
+          <Image src={ImgMore} alt="" className="w-4" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function EventDuck() {
+  const router = useRouter();
+
+  const { data, isLoading } = useEarnList();
+
+  return (
+    <div className="mt-0">
+      <div className="flex justify-between items-center  mx-6 mb-2 leading-tight">
+        <h2 className=" text-lg font-bold ">You Earned</h2>
+        <span
+          className="text-[#FFDA00] font-semibold leading-none  text-xs  border-b border-[#FFDA00] cursor-pointer"
+          onClick={() => router.push("/earned-rewards")}
+        >
+          Details
+        </span>
+      </div>
+
+      {isLoading ? (
+        <EarnSkeleton />
+      ) : !data || data?.length === 0 ? (
+        <NoEarn />
+      ) : (
+        <DuckSwiper data={data} />
+      )}
+    </div>
+  );
+}

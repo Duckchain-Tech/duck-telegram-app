@@ -68,3 +68,42 @@ export default function AirModal({
 
   const { trigger: collect } = useCollectAir();
 
+  const collectAllow = async (id: number) => {
+    const res = await collect({ id });
+    if (res) {
+      setShow(false);
+      showSucc("Collect successfully");
+    }
+  };
+
+  if (!airList || airList?.length === 0) return <></>;
+  return (
+    <Modal open={show} onClose={() => setShow(false)}>
+      <div className="px-2 flex flex-col gap-4 -mt-3 font-[EXO2] font-bold">
+        <div className="relative  flex items-center justify-center -mt-5 h-8 z-10">
+          <Image
+            src={ImgBg}
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-[10.5rem]"
+            alt=""
+          />
+          <h2 className="text-center font-bold font-[EXO2] pt-4">Airdrop</h2>
+        </div>
+        {airList[0]?.airdropType === 1 ? (
+          <QuackItem airData={airList[0]} />
+        ) : (
+          <NftItem airData={airList[0]} />
+        )}
+        <Button
+          className="bg-[#FFDA00] rounded-lg w-full h-11 text-black text-lg"
+          onClick={() => {
+            airList[0].onClick
+              ? airList[0].onClick()
+              : collectAllow(airList[0]?.Id);
+          }}
+        >
+          Collect
+        </Button>
+      </div>
+    </Modal>
+  );
+}

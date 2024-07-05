@@ -39,3 +39,41 @@ export interface LevelNewType {
   tipInfoIco: StaticImageData;
 }
 
+const iconList = [
+  {
+    img: ImgLeve1,
+    textColor: "#FFDA00",
+    tipColor: "#F76C1E",
+    tipStaricon: ImgLeverStar1,
+    tipInfoIco: ImgLeveTip1,
+  },
+  {
+    img: ImgLeve2,
+    textColor: "#44FF62",
+    tipColor: "#2CBA4F",
+    tipStaricon: ImgLeverStar2,
+    tipInfoIco: ImgLeveTip2,
+  },
+  {
+    img: ImgLeve3,
+    textColor: "#6C9CFF",
+    tipColor: "#4D7CDD",
+    tipStaricon: ImgLeverStar3,
+    tipInfoIco: ImgLeveTip3,
+  },
+  {
+    img: ImgLeve4,
+    textColor: "#D072F2",
+    tipColor: "#A858E9",
+    tipStaricon: ImgLeverStar4,
+    tipInfoIco: ImgLeveTip4,
+  },
+  {
+    img: ImgLeve5,
+    textColor: "#F4CC66",
+    tipColor: "#D09528",
+    tipStaricon: ImgLeverStar5,
+    tipInfoIco: ImgLeveTip5,
+  },
+];
+

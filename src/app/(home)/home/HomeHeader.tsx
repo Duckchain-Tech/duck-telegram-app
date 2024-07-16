@@ -46,3 +46,45 @@ export default function HomeHeader({
     );
   }, [experience]);
 
+  return (
+    <div className="relative mx-4">
+      <Image src={ImgIdBg} alt="" className="w-full h-[5.5rem] select-none" />
+      <div className="absolute top-0 left-0 w-full h-full px-4 flex justify-start items-center gap-3">
+        {card ? (
+          <Image src={infoData} alt="" className="w-[3.625rem] select-none" />
+        ) : (
+          <div className="w-[3.625rem] h-[3.625rem] rounded-full bg-black/40 animate-pulse" />
+        )}
+        <div className="flex-grow flex flex-col gap-1">
+          <div className="flex justify-start items-center">
+            <div className="flex justify-between w-full items-center gap-1">
+              {card ? (
+                <div className="flex justify-start gap-1 items-center">
+                  <div className="font-bold text-xl mr-2 max-w-24 truncate">
+                    {card?.duckName}
+                  </div>
+                  <div className="font-light leading-tight">
+                    #{info?.cardId}
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-start gap-2 h-7">
+                    <div className="h-5 w-12 bg-black/40 animate-pulse rounded-full" />
+                    <div className="h-4 w-8 bg-black/40 animate-pulse rounded-full" />
+                  </div>
+                </>
+              )}
+              <div className="cursor-pointer flex justify-end items-end gap-1">
+                <Icon
+                  label={
+                    <span className="border-b leading-none font-bold">
+                      ID Card
+                    </span>
+                  }
+                  icon={ImgId.src}
+                  className="text-white items-end text-xs"
+                  iconClass="w-4 select-none"
+                  onClick={() => router.push("/card")}
+                />
+                <Image src={ImgPointId} alt="" className="w-3 select-none" />

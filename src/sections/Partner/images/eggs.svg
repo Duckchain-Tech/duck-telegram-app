@@ -40,3 +40,46 @@
 </linearGradient>
 <linearGradient id="paint2_linear_6292_50644" x1="22.5995" y1="24.4695" x2="15.8878" y2="10.5786" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFF008"/>
+<stop offset="0.19" stop-color="#FFF119"/>
+<stop offset="0.56" stop-color="#FFF648"/>
+<stop offset="1" stop-color="#FFFC87"/>
+</linearGradient>
+<linearGradient id="paint3_linear_6292_50644" x1="22.1523" y1="31.7318" x2="15.6565" y2="18.289" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF008"/>
+<stop offset="0.19" stop-color="#FFF119"/>
+<stop offset="0.56" stop-color="#FFF648"/>
+<stop offset="1" stop-color="#FFFC87"/>
+</linearGradient>
+<radialGradient id="paint4_radial_6292_50644" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(14.2715 30.9487) rotate(17.4688) scale(6.30777 2.09932)">
+<stop stop-color="#FFFFA8"/>
+<stop offset="0.26" stop-color="#FAFF92"/>
+<stop offset="0.79" stop-color="#EFFF59"/>
+<stop offset="0.97" stop-color="#EBFF45"/>
+</radialGradient>
+<radialGradient id="paint5_radial_6292_50644" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(10.8377 23.2146) rotate(77.1564) scale(10.1596 7.36623)">
+<stop stop-color="#FFFF26"/>
+<stop offset="0.59" stop-color="#F3FF10"/>
+<stop offset="0.96" stop-color="#EBFF00"/>
+</radialGradient>
+<radialGradient id="paint6_radial_6292_50644" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(21.2792 14.7333) rotate(77.1564) scale(12.5786 7.36623)">
+<stop stop-color="#FFFF26"/>
+<stop offset="0.59" stop-color="#F3FF10"/>
+<stop offset="0.96" stop-color="#EBFF00"/>
+</radialGradient>
+<radialGradient id="paint7_radial_6292_50644" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(19.8316 13.2447) rotate(77.1564) scale(9.72833 7.05353)">
+<stop stop-color="#FFFFDB"/>
+<stop offset="0.18" stop-color="#FCFFC4"/>
+<stop offset="0.55" stop-color="#F4FF8C"/>
+<stop offset="0.97" stop-color="#EBFF45"/>
+</radialGradient>
+<linearGradient id="paint8_linear_6292_50644" x1="17.0965" y1="18.183" x2="17.306" y2="33.9414" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAA61F"/>
+<stop offset="0.28" stop-color="#F7941A"/>
+<stop offset="0.85" stop-color="#F1660D"/>
+<stop offset="1" stop-color="#F0590A"/>
+</linearGradient>
+<clipPath id="clip0_6292_50644">
+<rect width="25.7137" height="32.6069" fill="white" transform="translate(3.76562 2.27539)"/>
+</clipPath>
+</defs>
+</svg>

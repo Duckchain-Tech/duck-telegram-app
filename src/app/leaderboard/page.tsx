@@ -106,3 +106,107 @@ function Podium(props: PodiumType) {
 interface LeaderboardItemType {
   isMy?: boolean;
 }
+function LeaderboardItem(props: LeaderboardItemType) {
+  return (
+    <div
+      className={twMerge(
+        "flex justify-between  items-center border-b-[0.5px] p-3 border-[#999999]",
+        props.isMy &&
+          "fixed bottom-3 left-3 right-3 bg-[#FFDA00] border-2 rounded-3xl border-black"
+      )}
+    >
+      <div className="flex justify-start relative items-center gap-2">
+        <Token
+          className="flex-row-reverse gap-5 font-bold "
+          icon={ImgAvatar.src}
+          name="4"
+          iconClass="w-12"
+        />
+        <div className="flex flex-col gap-1 justify-center items-center">
+          <span className="font-bold leading-[1.375rem] max-w-20 truncate">
+            Godoflazy
+          </span>
+          <Token
+            icon={ImgFriend_.src}
+            name={"10"}
+            className="font-normal justify-start w-full text-xs text-black gap-1"
+            iconClass="w-4"
+          />
+        </div>
+        {props.isMy && (
+          <span className="px-1.5 py-1 rounded-lg bg-black text-[#FFDA00] font-semibold text-xs absolute top-0 -right-8">
+            Me
+          </span>
+        )}
+      </div>
+      <Token
+        className="font-black text-[#FF6812]"
+        icon={ImgDuckCoin.src}
+        name="50000"
+      />
+    </div>
+  );
+}
+export default function Leaderboard() {
+  return (
+    <div className="min-h-screen relative  bg-[#181818] font-[EXO2]">
+      <Image src={ImgBg} alt="" className="select-none w-full" />
+      <div className="absolute top-0  left-0 w-full min-h-screen flex flex-col">
+        <h2 className="font-bold text-3xl text-center text-white mt-6 mb-8">
+          Leaderboard
+        </h2>
+        <div className="px-6 mt-[7.5rem] relative flex justify-center items-end">
+          <Image
+            src={ImgPodium_icon}
+            alt=""
+            className="absolute top-2 right-7 z-20"
+          />
+          <Podium
+            className="w-24"
+            crown={ImgCrown2}
+            medal={ImgMedal2}
+            podium={ImgPodium2}
+            icoClass="border-[#AFBAC1]"
+            name="Mrain"
+            id="#4"
+            friends="8000"
+            duck="50000"
+          />
+          <Podium
+            className="flex-grow"
+            crown={ImgCrown1}
+            medal={ImgMedal1}
+            podium={ImgPodium1}
+            icoClass="border-[#F3D051]"
+            name="Mrain"
+            id="#4"
+            friends="8000"
+            duck="50000"
+          />
+          <Podium
+            className="w-24"
+            crown={ImgCrown3}
+            medal={ImgMedal3}
+            podium={ImgPodium3}
+            icoClass="border-[#CF8E41]"
+            name="Mrain"
+            id="#4"
+            friends="8000"
+            duck="50000"
+          />
+        </div>
+        <div className="flex-grow bg-[#F7FFC8] pb-24 px-4 py-2 rounded-tl-2xl rounded-tr-2xl">
+          <LeaderboardItem />
+          <LeaderboardItem />
+          <LeaderboardItem />
+          <LeaderboardItem />
+          <LeaderboardItem />
+          <LeaderboardItem />
+          <LeaderboardItem />
+          <LeaderboardItem />
+        </div>
+        <LeaderboardItem isMy={true} />
+      </div>
+    </div>
+  );
+}

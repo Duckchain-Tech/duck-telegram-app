@@ -59,3 +59,50 @@ function RecordsTh() {
     </div>
   );
 }
+
+export default function Records() {
+  // const router = useRouter();
+  const { data, isLoading } = useBoxCords();
+  return (
+    <div className="min-h-screen bg-black text-white px-6 py-6 ">
+      {/* <div className="grid grid-cols-4">
+        <Image
+          src={ImgBack}
+          alt=""
+          className="w-6 cursor-pointer select-none"
+          onClick={() => router.back()}
+        />
+        <h2 className="text-lg leading-[1.375rem] text-center font-medium col-span-2">
+          Open Record
+        </h2>
+      </div> */}
+      <h2 className="text-lg text-center leading-[1.375rem] text-center font-medium col-span-2">
+        Open Record
+      </h2>
+      <ul className="mt-4">
+        {isLoading ? (
+          <>
+            <RecordsTh />
+            <RecordsSkeleton />
+            <RecordsSkeleton />
+            <RecordsSkeleton />
+            <RecordsSkeleton />
+            <RecordsSkeleton />
+            <RecordsSkeleton />
+          </>
+        ) : !data ? (
+          <Error />
+        ) : data.length > 0 ? (
+          <div>
+            <RecordsTh />
+            {data?.map((item) => (
+              <RecordsItem key={item?.timestamp} data={item} />
+            ))}
+          </div>
+        ) : (
+          <Empty />
+        )}
+      </ul>
+    </div>
+  );
+}

@@ -85,3 +85,57 @@ function Detail() {
         </IsoDetailMask>
       )}
 
+      <IsoDetailMask icon={ImgDuring} label="Duration">
+        <div className="mt-4 flex flex-col gap-2">
+          <IsoText
+            label="Start Time"
+            value={
+              isoItem.start_time
+                ? formatTimestampSimbel(isoItem.start_time) + " UTC"
+                : ""
+            }
+          />
+          <IsoText
+            label="End Time"
+            value={
+              isoItem.end_time
+                ? formatTimestampSimbel(isoItem.end_time) + " UTC"
+                : ""
+            }
+          />
+        </div>
+      </IsoDetailMask>
+      <IsoDetailMask icon={ImgProject} label="Project Information">
+        {isoItem.content ? (
+          <div
+            className="text-sm text-white/60 mt-4 leading-[1rem]"
+            dangerouslySetInnerHTML={{ __html: isoItem.content }}
+          />
+        ) : (
+          <div className="mt-4 flex flex-col gap-2">
+            <div className="w-full h-[0.875rem] bg-white/10 animate-pulse rounded-lg" />
+            <div className="w-full h-[0.875rem] bg-white/10 animate-pulse rounded-lg" />
+            <div className="w-full h-[0.875rem] bg-white/10 animate-pulse rounded-lg" />
+          </div>
+        )}
+      </IsoDetailMask>
+      {/* <IsoFloatBox
+        endTime={isoItem.end_time}
+        state={isoItem.state}
+        price={isoItem.ticket_price}
+        id={isoItem.iso_id}
+        starList={isoItem.star_list}
+        total={isoItem.star_total}
+        updatalist={() => updatalist()}
+      /> */}
+    </div>
+  );
+}
+
+export default function IsoDetail() {
+  return (
+    <Suspense>
+      <Detail />
+    </Suspense>
+  );
+}

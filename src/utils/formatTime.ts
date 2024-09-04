@@ -33,3 +33,36 @@ export function getCountdown(params: {
     m = 0,
     s = 0;
 
+  if (day) [d, timestamp] = calcCountdown(timestamp, TIME_DAY);
+  if (hour) [h, timestamp] = calcCountdown(timestamp, TIME_HOUR);
+  if (minute) [m, timestamp] = calcCountdown(timestamp, TIME_MINUTE);
+  if (second) [s, timestamp] = calcCountdown(timestamp, TIME_SECOND);
+
+  return [d, h, m, s];
+}
+
+export function formatTimestamp(timestamp: string | number | Date) {
+  const now = new Date(timestamp);
+  const day = now.getDate();
+  const year = now.getFullYear();
+  const monthFormatter = new Intl.DateTimeFormat("en", { month: "long" });
+  const month = monthFormatter.format(now);
+  let hours = now.getHours().toString();
+  let minutes = now.getMinutes().toString();
+  hours = hours.length === 1 ? `0${hours}` : hours;
+  minutes = minutes.length === 1 ? `0${minutes}` : minutes;
+  return `${month}  ${day}, ${year}  ${hours}:${minutes}`;
+}
+export function formatTimestampSimbel(timestamp: string | number | Date) {
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: "UTC",
+  })
+    .format(new Date(timestamp))
+    .replaceAll("/", "-");
+}

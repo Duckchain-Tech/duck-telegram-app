@@ -168,3 +168,109 @@ export default function PartnerModal({
             </>
           )}
 
+          <Button
+            className="mx-4 rounded-2xl text-lg text-[#0D0C00] h-12 "
+            colors="secondary"
+            onClick={() => goEarn()}
+          >
+            Start to Earn
+          </Button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+export function PartnerModalSpin({
+  onClick,
+  isFinally,
+
+  spin,
+  ico,
+  label,
+  contont,
+  title,
+}: {
+  onClick: () => void;
+  isFinally: number | undefined;
+
+  spin: number;
+  ico: StaticImageData;
+  label: string;
+  contont: React.ReactNode;
+  title: React.ReactNode;
+}) {
+  const [show, setShow] = useState<boolean>(true);
+  const { trigger } = useCollectPaw();
+  const goEarn = async () => {
+    if (isFinally === 0) {
+      const res = await trigger({});
+      if (res) {
+        showSucc("Collect successfully");
+        setShow(false);
+        onClick();
+      } else {
+        showError("Collect Failed");
+      }
+    }
+  };
+  return (
+    <Modal open={show} onClose={() => setShow(false)} className="w-[17.25rem]">
+      <div className="relative w-[17.25rem] font-[EXO2]">
+        <Image
+          src={ImgPartner_bg}
+          alt=""
+          className="w-[17.25rem] absolute -top-7 z-10 left-0"
+        />
+        <div className="w-full relative z-20 flex flex-col justify-center">
+          <h2 className="text-center  text-[#FFDA00] font-bold  mb-3">
+            {title}
+          </h2>
+          <div className="flex justify-center gap-3.5 items-center mb-4">
+            <Icon
+              icon={ImgDuck.src}
+              className="flex-col font-medium"
+              label="DuckChain"
+              iconClass="w-16"
+            />
+            <span className="font-bold text-[2rem] pb-5">×</span>
+            <Icon
+              icon={ico.src}
+              className="flex-col font-medium"
+              label={label}
+              iconClass="w-16 rounded-full"
+            />
+          </div>
+          {isFinally === 0 && (
+            <>
+              <div className="flex justify-center items-center gap-1 mb-4">
+                <Icon
+                  icon={ImgSpin.src}
+                  className=" font-bold text-[1.25rem]"
+                  iconClass="w-[2rem]"
+                  label="Spin"
+                />
+                <Icon
+                  icon={ImgAnd.src}
+                  className="font-bold ml-1 gap-2 text-[#FFDA00] text-[1.25rem]"
+                  iconClass="w-3 pt-1"
+                  label={spin}
+                />
+              </div>
+              <p className="px-3 event_item font-medium mx-4 mb-6 py-2 rounded-lg text-center text-white/60 text-xs leading-[1.25rem]">
+                {contont}
+              </p>
+            </>
+          )}
+
+          <Button
+            className="mx-4 rounded-2xl text-lg text-[#0D0C00] h-12 "
+            colors="secondary"
+            onClick={() => goEarn()}
+          >
+            Spin Now!
+          </Button>
+        </div>
+      </div>
+    </Modal>
+  );
+}

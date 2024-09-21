@@ -132,3 +132,156 @@ export function AirTokenTitle({ children }: { children: React.ReactNode }) {
   );
 }
 
+export function AirTip({
+  show,
+  onClick,
+  label,
+}: {
+  show: boolean;
+  onClick: () => void;
+  label: React.ReactNode;
+}) {
+  return (
+    <div
+      className={twMerge(
+        "border-[#FFDA00] text-center z-30 bg-[#0D0C00]/80 border fixed top-3 left-4 right-4 rounded-2xl py-3 px-6 text-sm font-bold leading-[1.375rem]",
+        show ? "block" : "hidden"
+      )}
+    >
+      <div className="relative">
+        <Image
+          src={ImgCancel}
+          alt=""
+          className="absolute -right-7 -top-5 w-6 cursor-pointer"
+          onClick={onClick}
+        />
+        {label}
+      </div>
+    </div>
+  );
+}
+export function AirLink({
+  data,
+  onClick,
+}: {
+  data: LinkListType | undefined;
+  onClick: () => void;
+}) {
+  const [show, setShow] = useState<boolean>(false);
+
+  return (
+    <>
+      <div
+        className="relative border rounded-[0.375rem] py-3 my-3 bg-[#FFDA0033] border-[#FFDA00B2] cursor-pointer"
+        onClick={() => setShow(true)}
+      >
+        <Image src={ImgLink_l} alt="" className="absolute left-0 top-2.5" />
+        <Image src={ImgLink_r} alt="" className="absolute right-0 top-1" />
+        <div className="flex justify-center items-center">
+          <Image src={ImgAddressLink} alt="" className="w-[1.125rem]" />
+          <p className="text-base leading-none ml-1 mr-0.5">
+            <span className="text-[#FFDA00] font-bold mr-1">
+              {data?.total ?? 0}
+            </span>
+            DuckChain Address(es) Linked
+          </p>
+          <Image src={ImgPoint} alt="" className="w-[1.125rem]" />
+        </div>
+      </div>
+      <AirLinkDiaglo
+        show={show}
+        onClose={() => setShow(false)}
+        onClck={onClick}
+        linkList={data}
+      />
+    </>
+  );
+}
+export function AirLinkDiaglo({
+  show,
+  onClose,
+  onClck,
+  linkList,
+}: {
+  show: boolean;
+  onClose: () => void;
+  onClck: () => void;
+  linkList: LinkListType | undefined;
+}) {
+  // const { walletList } = useWallet();
+  // const showWallet = () => {
+  //   onClck();
+  //   onClose();
+  // };
+  return (
+    <Dialog open={show} isHiddenClose={true}>
+      <div className="flex flex-col gap-6 pb-4">
+        <Icon
+          icon={ImgLinkHover.src}
+          label={
+            <p>
+              <span className="text-[#FFDA00]">{linkList?.total ?? 0} </span>
+              Linked DuckChain Address(es)
+            </p>
+          }
+          iconClass="w-6"
+          className="font-bold text-xl"
+        />
+        <div className="bg-[#0D0C00] px-3 py-4 rounded-lg overflow-y-auto overflow-x-hidden max-h-[15rem] flex flex-col gap-2">
+          {linkList && linkList?.data?.length ? (
+            linkList?.data.map((item, index) => {
+              return (
+                <div
+                  className="flex justify-between items-center bg-[#191919] p-3 rounded-lg"
+                  key={index}
+                >
+                  <Icon
+                    icon={ImgDuckWallet.src}
+                    label={
+                      <div>
+                        <p className="font-bold">
+                          {formatAddress({ address: item.address })}
+                        </p>
+                        <p className="text-sm text-white/60">DUCK</p>
+                      </div>
+                    }
+                    iconClass="w-8 rounded-full"
+                    className="font-normal text-sm gap-2  "
+                  />
+                  <Icon
+                    icon={ImgDuck.src}
+                    label={formatNumber(item.claimable)}
+                    iconClass="w-5"
+                    className="text-[#FFDA00] text-sm   font-bold py-1 px-3 rounded-full bg-[#2A2A2A]"
+                  />
+                </div>
+              );
+            })
+          ) : (
+            <Empty />
+          )}
+        </div>
+        <div className="flex gap-4 flex-col">
+          {/* <Button
+            className="text-black rounded-2xl w-full h-12 flex justify-center items-center"
+            colors="secondary"
+            onClick={() => showWallet()}
+          >
+            <Icon
+              icon={ImgLinkBlack.src}
+              label="Link More"
+              iconClass="w-4"
+              className="gap-2"
+            />
+          </Button> */}
+          <Button
+            className="text-white rounded-2xl w-full h-12 bg-[#FFFFFF29]"
+            onClick={onClose}
+          >
+            Close
+          </Button>
+        </div>
+      </div>
+    </Dialog>
+  );
+}

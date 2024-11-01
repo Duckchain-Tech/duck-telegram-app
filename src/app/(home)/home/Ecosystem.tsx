@@ -89,3 +89,107 @@ function EcosystemSkeleton() {
 function EcosystemItem(props: EcosystemItemData) {
   const [open, setOpen] = useState<boolean>(false);
 
+  return (
+    <>
+      <div
+        className="home_item w-full rounded-xl flex justify-between items-center gap-2 p-3"
+        onClick={() => setOpen(true)}
+      >
+        <div className="flex justify-start gap-2 items-start">
+          <img src={props.project_ico} alt="" className="w-7 rounded-full" />
+          <div className="flex flex-col gap-1">
+            <p className="font-bold text-sm leading-none">
+              {props.project_name}
+            </p>
+            <p
+              className="text-xs w-fit leading-tight px-2 py-1 rounded"
+              style={{
+                background:
+                  (props.project_state[props.project_state.length - 1]?.color ??
+                    "#00AEFF") + 33,
+                color:
+                  props.project_state[props.project_state.length - 1]?.color ??
+                  "#00AEFF",
+              }}
+            >
+              {props.project_state[props.project_state.length - 1]?.text ??
+                "New"}
+            </p>
+            <p className="w-[13rem] truncate text-[0.625rem] leading-none text-white/60">
+              {props.project_content}
+            </p>
+          </div>
+        </div>
+        <div
+          className="h-7 w-16 cursor-pointer bg-[#FFDA00] font-bold rounded-lg flex justify-center items-center text-black"
+          onClick={(e: any) => {
+            e.stopPropagation();
+            openLink(props.action);
+          }}
+        >
+          <span>Open</span>
+        </div>
+      </div>
+      <WorldDialog open={open} onClose={() => setOpen(false)} data={props} />
+    </>
+  );
+}
+export default function Ecosystem() {
+  const router = useRouter();
+
+  const { data } = useEcosystem();
+
+  const [currentTip, setCurrentTip] = useState<string>("");
+  const { listTh } = useHome();
+
+  useEffect(() => {
+    if (listTh && listTh?.length > 0) {
+      setCurrentTip(listTh[0].label);
+    }
+  }, [listTh]);
+  return (
+    <div className="text-white mt-4 flex flex-col relative">
+      <Image
+        src={ImgEcosystemBg}
+        alt=""
+        className="absolute w-[17.125rem] -top-2 -left-1 select-none"
+      />
+      <div className="flex justify-between items-center px-4 mb-4">
+        <h2 className="text-lg font-bold leading-[2rem]">Ecosystem</h2>
+        <span
+          className=" cursor-pointer text-[#FFDA00] border-b border-[#FFDA00] text-xs leading-tight font-semibold"
+          onClick={() => router.push("event/world")}
+        >
+          See All
+        </span>
+      </div>
+
+      <EcosystemHeader
+        listTh={listTh}
+        currentTip={currentTip}
+        onClick={(tip) => setCurrentTip(tip)}
+      />
+
+      <div className="flex flex-col gap-4 px-4 mt-4">
+        {
+          !data || !data[currentTip]?.data ? (
+            <>
+              <EcosystemSkeleton />
+              <EcosystemSkeleton />
+              <EcosystemSkeleton />
+            </>
+          ) : data[currentTip]?.data.length == 0 ? (
+            <EcosystemSoon />
+          ) : (
+            <EcosystemSoon />
+          )
+          //  (
+          //   data[currentTip]?.data?.map((item, index) => {
+          //     return <EcosystemItem key={index} {...item} />;
+          //   })
+          // )
+        }
+      </div>
+    </div>
+  );
+}

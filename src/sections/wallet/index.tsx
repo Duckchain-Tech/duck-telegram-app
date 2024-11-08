@@ -247,3 +247,253 @@
 //   };
 //   //duck
 //   const connectDuck = async () => {
+//     // try {
+//     //   setSelectWallet("duck");
+//     //   if (smartAddress) {
+//     //     setWalletList("duck", smartAddress);
+//     //   } else {
+//     //     await onConnect();
+//     //   }
+//     // } catch (error) {
+//     //   console.log((error as Error).message);
+//     // }
+//   };
+//   //tomo
+//   const getAddress = async () => {
+//     const accounts = await ethereum.request({
+//       method: "eth_requestAccounts",
+//     });
+//     setWalletList("tomo", accounts[0]);
+//     setSelectWallet("tomo");
+//     if (isReword) {
+//       const res = await rewordBind({
+//         walletAddress: accounts[0],
+//         walletType: walletList["tomo"].walletType,
+//       });
+//       if (res) {
+//         setRewordBindAddress(accounts[0]);
+//         setRewordBindWallet("tomo");
+//       }
+//     }
+//   };
+//   const connectTomo = async () => {
+//     if (walletList["tomo"].address) {
+//       setWalletList("tomo", walletList["tomo"].address);
+//       setSelectWallet("tomo");
+//       if (isReword) {
+//         const res = await rewordBind({
+//           walletAddress: walletList["tomo"].address,
+//           walletType: walletList["tomo"].walletType,
+//         });
+//         if (res) {
+//           setRewordBindAddress(walletList["tomo"].address);
+//           setRewordBindWallet("tomo");
+//         }
+//       }
+//     } else {
+//       await getAddress();
+//     }
+//   };
+//   //check bind Address
+//   const checkBind = async () => {
+//     if (walletApiType === "ton") return;
+//     if (walletApiType === "air") {
+//       if (wallet === "okx") {
+//       } else {
+//         const res: string[] = await isAirbind({
+//           type: walletList[wallet].walletType,
+//         });
+//         if (!res?.includes(address)) {
+//           let signature = await sign(
+//             walletList[wallet].wallet,
+//             walletList[wallet].address
+//           );
+//           if (!signature) {
+//             showError("Signature Failed");
+//             setWalletList("duck", "");
+//             setSelectWallet("");
+//             return;
+//           }
+//           const res1 = await airBind({
+//             wallet: address,
+//             type: walletList[wallet].walletType,
+//             signature,
+//             smartAddress: wallet === "duck" ? ownerAddress : "",
+//           });
+//           if (!res1) {
+//             showError("Link Failed");
+//             setWalletList("duck", "");
+//             setSelectWallet("");
+//           } else {
+//             if (mutate) {
+//               showSucc("Link Successful");
+//               onClose();
+//               await mutate();
+//             }
+//           }
+//         }
+//       }
+//     } else {
+//       const res: string[] = await isbind({
+//         type: walletList[wallet].walletType,
+//       });
+//       if (!res?.includes(address)) {
+//         const res1 = await bind({
+//           wallet: address,
+//           type: walletList[wallet].walletType,
+//         });
+//         if (!res1) {
+//           showError("Link Failed");
+//           setWalletList("duck", "");
+//           setSelectWallet("");
+//         }
+//       }
+//     }
+//   };
+//   const claimBindFun = async (
+//     walletAddress: string,
+//     walletType: number,
+//     walletName: any
+//   ) => {
+//     const res = await claimBind({
+//       walletAddress,
+//       walletType,
+//     });
+//     if (res) {
+//       setClaimBindAddress(walletAddress);
+//       setClaimBindWallet(walletName);
+//       onClose();
+//     }
+//   };
+
+//   const connectSignResponse = async () => {
+//     //  await universalUi.on(
+//     //   "connect_signResponse",
+//     //   async (signResponse: any) => {
+//     //     if (signResponse[0]?.result) {
+//     //       setSignatureOkx(signResponse[0]?.result);
+//     //     }
+//     //   }
+//     // );
+//   };
+//   const signOkx = async () => {
+//     const res: string[] = await isAirbind({
+//       type: walletList["okx"].walletType,
+//     });
+//     if (signatureOkx && !res?.includes(address)) {
+//       console.log(signatureOkx);
+//       const res1 = await airBind({
+//         wallet: address,
+//         type: walletList["okx"].walletType,
+//         signature: signatureOkx,
+//       });
+
+//       if (!res1) {
+//         showError("Link Failed");
+//       } else {
+//         if (mutate) {
+//           showSucc("Link Successful");
+//           onClose();
+//           mutate();
+//         }
+//       }
+//       setWalletList("duck", "");
+//       setSelectWallet("");
+//       setSignatureOkx("");
+//     }
+//   };
+//   useEffect(() => {
+//     if (address) {
+//       onClose();
+//       checkBind();
+//       if (walletApiType !== "ton") {
+//         getBalance(address);
+//       }
+//     } else {
+//       setStarBalance(0);
+//     }
+//   }, [address]);
+
+//   useEffect(() => {
+//     if (tonAddress && wallet === "ton") {
+//       claimBindFun(tonAddress, walletList["ton"].walletType, "ton");
+//     }
+//   }, [tonAddress, wallet]);
+//   useEffect(() => {
+//     if (
+//       address &&
+//       wallet === "okx" &&
+//       signatureOkx &&
+//       walletApiType === "air"
+//     ) {
+//       signOkx();
+//     }
+//   }, [address, wallet, signatureOkx]);
+//   useEffect(() => {
+//     connectSignResponse();
+//   }, []);
+//   return (
+//     <Dialog open={show} onClose={onClose}>
+//       <div className="flex justify-center text-white flex-col items-center mb-10 -mt-7">
+//         <h2 className="text-2xl font-bold leading-tight">
+//           {title ? title : "Connect EVM Wallet"}
+//         </h2>
+//         <div
+//           className={twMerge(
+//             "grid grid-cols-3 gap-8 items-start mt-10",
+//             walletInclude?.length && `grid-cols-${walletInclude.length}`,
+//             className
+//           )}
+//         >
+//           {((walletInclude?.length && walletInclude.indexOf("tomo") !== -1) ||
+//             !walletInclude?.length) && (
+//             <WalletItem
+//               ico={ImgTomo}
+//               label="TOMO Wallet"
+//               onClick={() => connectTomo()}
+//             />
+//           )}
+//           {((walletInclude?.length && walletInclude.indexOf("duck") !== -1) ||
+//             !walletInclude?.length) && (
+//             <WalletItem
+//               ico={ImgParticle}
+//               isDuck={true}
+//               label={
+//                 <div className="text-center">
+//                   Particle <br />
+//                   (Duck Wallet)
+//                 </div>
+//               }
+//               onClick={() => connectDuck()}
+//             />
+//           )}
+
+//           {((walletInclude?.length && walletInclude.indexOf("okx") !== -1) ||
+//             !walletInclude?.length) && (
+//             <WalletItem
+//               ico={ImgOkx}
+//               label="OKX Wallet"
+//               onClick={() => connectOkx()}
+//             />
+//           )}
+//           {((walletInclude?.length && walletInclude.indexOf("okxTon") !== -1) ||
+//             !walletInclude?.length) && (
+//             <WalletItem
+//               ico={ImgOkxTon}
+//               label="OKX Wallet"
+//               onClick={() => connectOkxTon()}
+//             />
+//           )}
+//           {((walletInclude?.length && walletInclude.indexOf("ton") !== -1) ||
+//             !walletInclude?.length) && (
+//             <WalletItem
+//               ico={ImgTon}
+//               label="TON Connect"
+//               onClick={() => connectTon()}
+//             />
+//           )}
+//         </div>
+//       </div>
+//     </Dialog>
+//   );
+// }

@@ -172,3 +172,171 @@ export function FinalParter(props: TaskType) {
     ...other
   } = props;
 
+  const { trigger: parter } = useTaskParter(jobId, taskId, props?.integral);
+  const { trigger: oneTime } = useTaskOneTime(jobId, taskId, props?.integral);
+  const { trigger: getQai } = useCollectAIQ(taskId, props?.integral);
+
+  const [stepVerify, setStepVerify] = useState<number>(1);
+  const [stepTwo, setStepTwo] = useState<number>(1);
+
+  const parterAction = async () => {
+    if (stepVerify !== 2) {
+      openLink(action);
+    }
+    if (twoVerifyType === 0) {
+      if (jobId === "qai") {
+        await getQai();
+      } else {
+        if (questType === "Social") {
+          await oneTime();
+        } else {
+          await parter();
+        }
+      }
+    } else if (twoVerifyType === 1) {
+      if (stepTwo === 1) {
+        await new Promise<void>((resolve, reject) => {
+          setTimeout(() => {
+            showWarn("Task not accepted");
+            setStepTwo(2);
+            resolve();
+          }, 10000);
+        });
+      } else {
+        if (jobId === "qai") {
+          await getQai();
+        } else {
+          if (questType === "Social") {
+            await oneTime();
+          } else {
+            await parter();
+          }
+        }
+      }
+    } else {
+      if (stepVerify === 1 && verifyWord) {
+        setStepVerify(2);
+      } else {
+        if (jobId === "qai") {
+          await getQai();
+        } else {
+          if (questType === "Social") {
+            await oneTime();
+          } else {
+            await parter();
+          }
+        }
+      }
+    }
+  };
+  return (
+    <TaskBase
+      jobId={jobId}
+      className={twMerge(props.done && "hidden")}
+      verifyWord={verifyWord}
+      taskDescribe={taskDescribe}
+      twoVerifyType={twoVerifyType}
+      {...other}
+      stepVerify={stepVerify}
+      buttonClick={parterAction}
+    />
+  );
+}
+
+function DailyTask(props: {
+  jobId: string;
+  data: TaskInfoType[];
+  progress?: number[];
+  twitterDaily?: string | null;
+  questType?: string;
+  className?: string;
+}) {
+  const { jobId, data, progress, twitterDaily, className } = props;
+  const { trigger: sign } = useSignIn(jobId);
+  const router = useRouter();
+
+  const signVoid = async () => {
+    const res = await sign();
+    if (res) {
+      showSucc("Check-in successful");
+    }
+  };
+
+  return (
+    <div className={twMerge("grid gap-2", className)}>
+      {data.map((item) => {
+        if (!item) return;
+        const { taskType, ...other } = item;
+
+        const _props = {
+          ...other,
+          jobId,
+          taskType: taskType,
+          progress: progress,
+          done: progress?.includes(item.taskId) ? true : false,
+        };
+
+        let child = null;
+        if (taskType === "despite-star") {
+          child = (
+            <TaskBase
+              className={twMerge(
+                _props.done && item.taskId === 138 ? "hidden" : ""
+              )}
+              {..._props}
+              buttonClick={() => router.push("/star")}
+              key={item.action}
+            />
+          );
+        } else if (taskType === "daily_check_in") {
+          child = (
+            <TaskBase
+              {..._props}
+              buttonClick={() => signVoid()}
+              key={item.action}
+            />
+          );
+        } else if (taskType === "aiq_random") {
+          child = (
+            <Twitter
+              {..._props}
+              done={false}
+              key={item.action}
+              questType={props.questType}
+              twitterDaily={twitterDaily}
+            />
+          );
+        } else {
+          child = (
+            <FinalParter
+              {..._props}
+              key={item.action}
+              questType={props.questType}
+            />
+          );
+        }
+        return <React.Fragment key={other.taskId}>{child}</React.Fragment>;
+      })}
+    </div>
+  );
+}
+
+function TsakSkeleton(props: { className?: string }) {
+  return (
+    <div
+      className={twMerge(
+        "box-border flex rounded-xl h-[3.875rem] bg-[#D4D4D41F] w-full items-center justify-between px-5",
+        props.className
+      )}
+    >
+      <div className="flex items-center justify-start">
+        <div className="h-9 w-9 animate-pulse rounded-full bg-white/10"></div>
+        <div className="flex justify-center  flex-col gap-1">
+          <p className="ml-3 h-3.5 w-32 animate-pulse rounded bg-white/10"></p>
+          <p className="ml-3 h-4 w-20 animate-pulse rounded bg-white/10"></p>
+        </div>
+      </div>
+      <div className="h-7 w-10 animate-pulse rounded bg-white/10"></div>
+    </div>
+  );
+}

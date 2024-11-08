@@ -57,3 +57,51 @@ export function ID({
           <SkeletonItem className="bg-black/10" />
         )}
 
+        <div className={"bg-black p-2  mt-0 rounded-xl text-white"}>
+          {!cardData || !info ? (
+            <div className="rounded-lg   mb-2  mx-auto  h-[21rem] w-full bg-white/10 animate-pulse cursor-pointer"></div>
+          ) : (
+            <div className="w-full relative">
+              <div
+                className={twMerge(
+                  "w-full h-full p-1 bg-white rounded-lg",
+                  info && "bg-gradient-to-r from-[#FFE757] to-[#FFB201]"
+                )}
+              >
+                <img
+                  src={cardData?.image}
+                  alt=""
+                  className="w-full h-[21rem]  rounded-lg  cursor-pointer"
+                />
+              </div>
+
+              <Image
+                src={lever.img}
+                alt=""
+                className="absolute -top-10 -right-6 w-[6rem]"
+              />
+              <TipStar star={lever.tipStar} starIco={lever.tipStaricon} />
+            </div>
+          )}
+          {info ? (
+            <h2
+              className="font-bold  text-2xl leading-[2rem] text-center mb-1"
+              style={{ color: lever.textColor }}
+            >
+              {info.duckName}
+            </h2>
+          ) : (
+            <SkeletonItem />
+          )}
+          {!cardData ? (
+            <div className="w-[16rem] h-[0.875rem] bg-white/10 mx-auto  mb-4 animate-pulse rounded-sm" />
+          ) : (
+            <p className="font-extralight text-whie/60 leading-[1.375rem] text-center pb-4">
+              {cardData?.description}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

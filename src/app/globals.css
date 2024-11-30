@@ -271,3 +271,139 @@ input {
 .tab_shadow {
   box-shadow: 3px 3px 0px 0px black;
 }
+
+.event_bg {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rank_border {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.event_item {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.spin_item {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.notice_item {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.home_item {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.notice {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* tomo */
+.tomo-social {
+  display: none;
+}
+
+.iso_item {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+}
+
+.iso_detail_item {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+}
+
+.tooltip-box::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 2.5rem;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent #fff transparent;
+}
+
+.airAssets {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+}
+
+.CheckItem {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid #ffffff14;
+}
+
+.flash-button {
+  position: relative;
+  overflow: hidden;
+  animation: scalc 2s ease-out infinite;
+}
+
+.flash-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 20%;
+  height: 100%;
+  background-color: white;
+  transform: skewX(15deg);
+  animation: flash 3s ease-out infinite;
+}
+
+@keyframes flash {
+  0% {
+    opacity: 1;
+    left: -120%;
+  }
+
+  20% {
+    left: 100%;
+  }
+
+  21% {
+    left: -120%;
+    opacity: 0;
+  }
+
+  100% {
+    left: -120%;
+  }
+}
+
+@keyframes scalc {
+  0% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 0.96;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+.boost {
+  border: 1px solid;
+  border-image-source: linear-gradient(92.19deg, #ffda00 0%, #ff6003 100%);
+}

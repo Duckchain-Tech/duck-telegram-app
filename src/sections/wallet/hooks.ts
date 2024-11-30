@@ -59,3 +59,116 @@ import ImgDuckParticle from "./images/duck_particle.png";
 //   return { getDisconnect };
 // }
 
+// export const useWallet = create<{
+//   walletList: WalletListType;
+//   ownerAddress: string;
+//   address: string;
+//   wallet: Wallet;
+//   selectWallet: string;
+//   setWalletList: (wallet: Wallet, address: string) => void;
+//   setOwnerAddress: (ownerAddress: string) => void;
+//   setAddress: (address: string) => void;
+//   setWallet: (wallet: Wallet) => void;
+//   setSelectWallet: (selectWallet: string) => void;
+// }>((set) => ({
+//   walletList: {
+//     okx: {
+//       address: "",
+//       wallet: "okx",
+//       ico: ImgOkx,
+//       walletType: 3,
+//       logo: ImgOkx,
+//       walletName: "OKX Wallet",
+//     },
+//     tomo: {
+//       address: "",
+//       wallet: "tomo",
+//       ico: ImgTomo,
+//       walletType: 7,
+//       logo: ImgTomo,
+//       walletName: "TOMO Wallet",
+//     },
+//     duck: {
+//       address: "",
+//       wallet: "duck",
+//       ico: ImgWallet,
+//       walletType: 2,
+//       logo: ImgDuckParticle,
+//       walletName: "Particle Wallet",
+//     },
+//     okxTon: {
+//       address: "",
+//       wallet: "okxTon",
+//       ico: ImgOkx,
+//       walletType: 8,
+//       logo: ImgOkx,
+//       walletName: "OKX TON Wallet",
+//     },
+//     ton: {
+//       address: "",
+//       wallet: "ton",
+//       ico: ImgTon,
+//       walletType: 9,
+//       logo: ImgTon,
+//       walletName: "TON Wallet",
+//     },
+//   },
+//   ownerAddress: "",
+//   address: "",
+//   wallet: "duck",
+//   selectWallet: "",
+
+//   setWalletList: (wallet, address) =>
+//     set((state) => ({
+//       walletList: {
+//         ...state.walletList,
+//         [wallet]: { ...state.walletList[wallet], address },
+//       },
+//       address,
+//       wallet,
+//     })),
+//   setOwnerAddress: (ownerAddress) => set({ ownerAddress }),
+//   setAddress: (address) => set({ address }),
+//   setWallet: (wallet) => set({ wallet }),
+//   setSelectWallet: (selectWallet) => set({ selectWallet }),
+// }));
+// export function useBindWallet() {
+//   return useSWRMutation<boolean, any, string, { wallet: string; type: number }>(
+//     "/transport/wallet/bind",
+//     async (url, options) => await request<boolean>(url, { body: options.arg })
+//   );
+// }
+// export function useIsbind() {
+//   return useSWRMutation<string[], any, string, { type: number }>(
+//     "/transport/wallet/bind/address",
+//     async (url, options) => {
+//       const response = await request<string[] | false>(url, {
+//         body: options.arg,
+//       });
+//       return response || [];
+//     }
+//   );
+// }
+
+// export function useAirBindWallet() {
+//   return useSWRMutation<
+//     boolean,
+//     any,
+//     string,
+//     { wallet: string; type: number; signature: string; smartAddress?: string }
+//   >(
+//     "/airdrop/wallet/bind",
+//     async (url, options) => await request<boolean>(url, { body: options.arg })
+//   );
+// }
+// export function useAirIsbind() {
+//   return useSWRMutation<string[], any, string, { type: number }>(
+//     "/airdrop/wallet/bind/address",
+//     async (url, options) => {
+//       const response = await request<string[] | false>(url, {
+//         body: options.arg,
+//       });
+//       return response || [];
+//     }
+//   );
+// }

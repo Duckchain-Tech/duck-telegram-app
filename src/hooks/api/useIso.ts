@@ -111,3 +111,129 @@ export function useIsoPayStar() {
     async (url, options) => await request<boolean>(url, { body: options.arg })
   );
 }
+export const defautIso = {
+  logo: "",
+  iso_id: 0,
+  name: "",
+  state: 2,
+  information: "",
+  content: "",
+  symbol: "",
+  is_total_tickets: 0,
+  refund_policy: "",
+  reward_amount: 0,
+  ticket_price: 0,
+  total_tickets: 0,
+  winners: 0,
+  star_total: 0,
+  star_progress: 0,
+  start_time: 0,
+  end_time: 0,
+  social_media: [],
+  task: [],
+  star_list: [],
+};
+export function useIsoList() {
+  return useSWR<IsoItemtype[]>(["/iso/list"]);
+}
+export function useIsoStarProgress() {
+  const { setStarProgress } = useIso();
+
+  const res: any = useSWRMutation<boolean, any, string, { isoId: number }>(
+    "/iso/star/progress",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+
+  const { data } = res;
+  useEffect(() => {
+    setStarProgress(0);
+    if (data) {
+      setStarProgress(data);
+    }
+  }, [data]);
+  return res;
+}
+export function useIsoReword() {
+  const { setReword } = useIso();
+  const res: any = useSWRMutation<
+    boolean,
+    any,
+    string,
+    { isoId: number; walletAddress: string }
+  >(
+    "/iso/reward/refund",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+  const { data } = res;
+
+  useEffect(() => {
+    if (data) {
+      setReword(data);
+    }
+  }, [data]);
+
+  return res;
+}
+export function useConsumed() {
+  const { setConsumer } = useIso();
+  const res: any = useSWRMutation<
+    boolean,
+    any,
+    string,
+    { isoId: number; walletAddress: string }
+  >(
+    "/iso/consumed/star",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+  const { data } = res;
+  useEffect(() => {
+    if (data) {
+      setConsumer(data);
+    }
+  }, [data]);
+
+  return res;
+}
+export function useCollectIso() {
+  return useSWRMutation<
+    boolean,
+    any,
+    string,
+    { isoId: number; walletAddress: string; walletType: number }
+  >(
+    "/iso/reward/collect",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+}
+const transformData = (data: any): IsoRewordItemType[] => {
+  const result: IsoRewordItemType[] = [];
+  for (const id in data) {
+    if (data.hasOwnProperty(id)) {
+      const { project_name, refund_policy, state, ...addressData } = data[id];
+      const list = Object.keys(addressData).map((address) => ({
+        address,
+        ...addressData[address],
+      }));
+      result.push({
+        id: parseInt(id),
+        project_name,
+        refund_policy,
+        list,
+        state,
+      });
+    }
+  }
+  return result.reverse();
+};
+export function useIReword() {
+  const { setIsoReword } = useIso();
+  const res: any = useSWR<IsoItemtype[]>(["/iso/purchase/record"]);
+  const { data } = res;
+  useEffect(() => {
+    if (data) {
+      const transformedData = transformData(data);
+      setIsoReword(transformedData);
+    }
+  }, [data]);
+  return res;
+}

@@ -1,0 +1,20 @@
+<svg width="48" height="36" viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<path d="M29.9384 12.5353C26.5539 9.71437 24.1764 9.9774 24.1764 11.2548C24.1764 13.8161 23.5363 18.9386 20.9762 18.9386C17.7761 18.9386 19.0556 15.0972 17.1338 15.0972C13.2925 15.0972 8.81087 33.6638 23.5361 33.6638C38.2614 33.6639 36.0852 17.6585 29.9384 12.5353Z" fill="black"/>
+<path d="M20.8089 24.3518C22.28 23.1085 22.9424 23.3172 23.3134 23.7874C23.3134 24.9162 23.5916 27.1738 24.7043 27.1738C26.0953 27.1738 25.5392 25.4808 26.3744 25.4808C28.0441 25.4808 29.9921 33.6636 23.5917 33.6636C17.1913 33.6636 18.8583 26.0003 20.8089 24.3518Z" stroke="#FFDA00" stroke-width="1.75" stroke-linecap="round"/>
+<rect x="39" y="10" width="9" height="8" fill="url(#pattern0_3059_96463)"/>
+<rect y="21.9688" width="8.1041" height="6.48328" transform="rotate(-40.2364 0 21.9688)" fill="url(#pattern1_3059_96463)"/>
+<rect x="39.6406" y="30.8438" width="5.28383" height="4.22707" transform="rotate(-40.2364 39.6406 30.8438)" fill="url(#pattern2_3059_96463)"/>
+<rect x="33" y="3" width="5" height="7" fill="url(#pattern3_3059_96463)"/>
+<rect x="38" y="19" width="5" height="2" fill="url(#pattern4_3059_96463)"/>
+<rect x="6" y="28" width="6" height="3" fill="url(#pattern5_3059_96463)"/>
+<rect width="10" height="5" transform="matrix(-1 0 0 1 27 0)" fill="url(#pattern6_3059_96463)"/>
+<defs>
+<pattern id="pattern0_3059_96463" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_3059_96463" transform="matrix(0.0136752 0 0 0.0153846 -0.0128205 0)"/>
+</pattern>
+<pattern id="pattern1_3059_96463" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image1_3059_96463" transform="matrix(0.0119048 0 0 0.0148809 0 -0.0133928)"/>
+</pattern>
+<pattern id="pattern2_3059_96463" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image2_3059_96463" transform="matrix(0.0119048 0 0 0.0148809 0 -0.0133928)"/>
+</pattern>

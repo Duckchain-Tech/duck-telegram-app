@@ -282,3 +282,283 @@ export function IsoTestCard({
     </div>
   );
 }
+export function IsoTextList({
+  isList,
+  isoItem,
+}: {
+  isList?: boolean;
+  isoItem: IsoItemtype;
+}) {
+  const { isLimit } = useIso();
+  return (
+    <div
+      className={twMerge(
+        "flex flex-col gap-2",
+        !isList && "border-white/10 border-b pb-2"
+      )}
+    >
+      <div className="grid grid-cols-3 gap-3  items-center mb-2">
+        <IsoTestCard
+          label="Reward Pool"
+          value={
+            isoItem?.reward_amount ? (
+              <div className="flex justify-end items-center gap-1">
+                <span>{formatNumber(isoItem?.reward_amount)}</span>
+                <img src={isoItem?.logo} alt="" className="w-4 select-none" />
+              </div>
+            ) : (
+              ""
+            )
+          }
+        />
+        <IsoTestCard
+          label="Winners"
+          value={isoItem.ticket_price ? formatNumber(isoItem?.winners) : ""}
+        />
+        <IsoTestCard
+          label="Ticket Price"
+          value={
+            isoItem?.ticket_price ? (
+              <Icon
+                icon={ImgStar.src}
+                label={isoItem?.ticket_price}
+                className="flex-row-reverse"
+                iconClass="w-3"
+              />
+            ) : (
+              ""
+            )
+          }
+        />
+      </div>
+      <IsoText
+        label="Reward per Ticket:"
+        value={
+          isoItem?.ticket_price
+            ? isoItem.reward_amount / isoItem.total_tickets +
+              " " +
+              isoItem?.symbol
+            : ""
+        }
+      />
+      {!isList && (
+        <IsoText
+          label="Total Tickets:"
+          value={isLimit ? formatNumber(isoItem?.total_tickets) : "No Limit"}
+          tip={"The total number of tickets allowed for this event."}
+        />
+      )}
+      <IsoText
+        label="Refund Policy:"
+        value={isoItem?.refund_policy ?? ""}
+        tip={
+          <div>
+            {/* Won: No Refund, Failed: Refund */}
+            <p className="indent-2">Winning tickets are non-refundable.</p>
+            <p className="indent-2">Losing tickets are refundable.</p>
+            {/* All Refund:
+            <li className="indent-2">All tickets are refunded.</li> */}
+          </div>
+        }
+      />
+    </div>
+  );
+}
+export interface IsoTaskBaseType {
+  icon_url?: string;
+  content?: string;
+  done?: boolean;
+  disabled?: boolean;
+  step: number;
+  buttonClick: () => void;
+}
+
+export function IsoTask(props: IsoTaskBaseType) {
+  const { content, done, icon_url, buttonClick, disabled, step } = props;
+  return (
+    <div
+      className={twMerge(
+        "flex justify-between items-center p-3 rounded-xl bg-[#D4D4D41F]"
+      )}
+    >
+      <div className="flex justify-start items-center gap-2">
+        <Image src={ImgProject} alt="" className="w-10 rounded-full" />
+        <p className="font-medium text-sm">{content}</p>
+      </div>
+      {done ? (
+        <Image src={ImgSuccess} alt="" className="w-10" />
+      ) : (
+        <Button
+          size="small"
+          colors={step === 2 ? "secondary" : "threeTh"}
+          className="rounded-lg px-3.5  h-7 text-sm text-[#0D0C00] font-bold font-[Poppins]"
+          disabled={disabled}
+          onClick={buttonClick}
+        >
+          {step === 2 ? "Verify" : "Go"}
+        </Button>
+      )}
+    </div>
+  );
+}
+// function IsotWallet({ onClick }: { onClick: () => void }) {
+//   const { address, wallet, walletList } = useWallet();
+//   const { getDisconnect } = useDisconnect();
+//   return (
+//     <div className="flex justify-between items-center gap-2 ">
+//       <Button
+//         className="flex-grow h-12 text-[#0D0C00] flex justify-center items-center rounded-2xl px-0"
+//         colors={address ? "threeTh" : "secondary"}
+//         onClick={() => {
+//           !address && onClick();
+//         }}
+//       >
+//         <div className="flex justify-center items-center gap-2">
+//           {address && (
+//             <Image src={walletList[wallet].ico} alt="" className="w-7" />
+//           )}
+//           <span>
+//             {address
+//               ? formatAddress({ address: address, slices: [5, 11] })
+//               : "Connect Wallet"}
+//           </span>
+//         </div>
+//       </Button>
+//       {address && (
+//         <div
+//           className="bg-[#FFFFFF29] flex justify-center items-center px-4 h-12 rounded-2xl cursor-pointer"
+//           onClick={() => getDisconnect()}
+//         >
+//           <Image src={ImgLoginOut} alt="" className="w-6 select-none " />
+//         </div>
+//       )}
+//     </div>
+//   );
+// }
+function DepositeStar({
+  show,
+  onClose,
+  selectStar,
+}: {
+  show: boolean;
+  selectStar: number;
+  onClose: () => void;
+}) {
+  const { trigger } = useIsoPayStar();
+  // const { address, walletList, wallet } = useWallet();
+
+  const { getBalance } = useBalance();
+
+  // const payStar = async () => {
+  //   const res: any = await trigger({
+  //     walletType: walletList[wallet].walletType,
+  //     walletAddress: address,
+  //     amount: selectStar,
+  //   });
+  //   if (res) {
+  //     Telegram.WebApp.openInvoice(res.payLink, (status) => {
+  //       if (status === "paid") {
+  //         showSucc(`paid`);
+  //         onClose();
+  //         if (address) {
+  //           setTimeout(() => {
+  //             getBalance(address);
+  //           }, 3000);
+  //         }
+  //       } else if (status === "cancelled") {
+  //         showError("cancelled");
+  //       } else if (status === "failed") {
+  //         showError("failed");
+  //       }
+  //     });
+  //   }
+  // };
+  return (
+    <Dialog
+      open={show}
+      onClose={onClose}
+      className={"rounded-t-2xl"}
+      isHiddenClose={true}
+    >
+      <h2 className="text-xl font-bold -mt-1 text-center mb-6">
+        Insufficient DuckChain Stars
+      </h2>
+      <p className="text-sm leading-[1.25rem] text-white/60 text-center">
+        You don't have enough DuckChain Stars. Please deposit Telegram Stars to
+        convert them into DuckChain Stars or donate a smaller amount.
+      </p>
+      <Button
+        colors="secondary"
+        className="w-full text-[#0D0C00] rounded-2xl mt-8 mb-4"
+        // onClick={() => payStar()}
+      >
+        <div className="flex justify-center items-center gap-1">
+          Deposit{" "}
+          <Icon
+            icon={ImgStar1.src}
+            label={selectStar}
+            className=""
+            iconClass="w-5"
+          />{" "}
+          Stars
+        </div>
+      </Button>
+      <Button
+        className="w-full bg-[#FFFFFF29] text-white rounded-2xl  mb-6"
+        onClick={onClose}
+      >
+        Close
+      </Button>
+    </Dialog>
+  );
+}
+function IsoStarlist({
+  price,
+  starList,
+  state,
+  endTime,
+  id,
+  total,
+  updatalist,
+}: {
+  price: number;
+  starList: number[];
+  state: number;
+  endTime: number;
+  id: number;
+  total: number;
+  updatalist: () => void;
+}) {
+  const [show, setShow] = useState(false);
+  const [curentStar, steCurrentStar] = useState<number>(0);
+  const { starBalance } = useMintData();
+  // const { address, wallet } = useWallet();
+  const { starProgress, isLimit, setConsumer, isTicket } = useIso();
+  const { trigger: getStarProgress } = useIsoStarProgress();
+  const { trigger: getConsumed } = useConsumed();
+
+  // const { sendtran, sendOkx } = useTransfor();
+  // const { getOption } = useAAOption();
+
+  // const transfor = async (num: number) => {
+  //   await updatalist();
+  //   if (state === 1) return showError("Expired");
+  //   if (isLimit && starProgress >= total) return showError("Sold Out");
+  //   if (wallet === "duck") {
+  //     // await getOption("star", num);
+  //   } else if (wallet === "tomo") {
+  //     // await sendtran(num);
+  //   } else if (wallet === "okx") {
+  //     // await sendOkx(num);
+  //   }
+  //   setTimeout(async () => {
+  //     await getStarProgress({ isoId: id });
+  //     if (!address) return;
+  //     await updatalist();
+  //     const res = await getConsumed({ isoId: id, walletAddress: address });
+  //     if (res) {
+  //       setConsumer(res.data);
+  //     }
+  //   }, 10000);
+  // };
+

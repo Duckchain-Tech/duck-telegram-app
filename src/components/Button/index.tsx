@@ -44,3 +44,51 @@ const buttonStyle = cva({
   },
 });
 
+export default function Button(props: ButtonType) {
+  const {
+    className,
+    loadingClass,
+    size,
+    colors = "primary",
+    disabled,
+    disabledLoading,
+    children,
+    onClick,
+    style,
+    ...other
+  } = props;
+
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const handleClick = async () => {
+    if (onClick) {
+      setIsLoading(true);
+
+      try {
+        await onClick();
+      } finally {
+        setIsLoading(false);
+      }
+    }
+  };
+
+  const isDisabled = disabled || isLoading;
+
+  return (
+    <button
+      className={twMerge(buttonStyle({ size, colors, disabled }), className)}
+      disabled={isDisabled}
+      onClick={handleClick}
+      type="button"
+      style={style}
+    >
+      <span className="pointer-events-none relative z-10">
+        {!disabledLoading && isLoading ? (
+          <Image className="inline w-5" src={ImgLoading} alt="loading" />
+        ) : (
+          children
+        )}
+      </span>
+    </button>
+  );
+}

@@ -77,3 +77,46 @@ const iconList = [
   },
 ];
 
+export default function getLevel(
+  count: number,
+  level: number,
+  endCount: number
+) {
+  const radio = Math.ceil((count / endCount) * 100);
+  const end = endCount;
+  const img = iconList[Math.ceil(level / 5) - 1]?.img;
+  const textColor = iconList[Math.ceil(level / 5) - 1]?.textColor;
+  const tipColor = iconList[Math.ceil(level / 5) - 1]?.tipColor;
+  const tipStar = level % 5 === 0 ? 5 : level % 5;
+  const tipStaricon = iconList[Math.ceil(level / 5) - 1]?.tipStaricon;
+  const tipInfoIco = iconList[Math.ceil(level / 5) - 1]?.tipInfoIco;
+
+  return {
+    level,
+    radio,
+    end,
+    img,
+    textColor,
+    tipColor,
+    tipStar,
+    tipStaricon,
+    tipInfoIco,
+  };
+}
+export function getInfoData(name: string) {
+  const ducks: { [key: string]: StaticImageData } = {
+    DemonHunterDuck: ImgIcon1,
+    HamsterDuck: ImgIcon2,
+    OrcDuck: ImgIcon3,
+    LinkDuck: ImgIcon4,
+    GTADuck: ImgIcon5,
+    KratosDuck: ImgIcon6,
+    SpiderDuck: ImgIcon7,
+    NotcoinDuck: ImgIcon8,
+    MarioDuck: ImgIcon9,
+  };
+  if (!ducks[name]) {
+    return ImgIcon1;
+  }
+  return ducks[name];
+}

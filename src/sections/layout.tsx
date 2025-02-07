@@ -76,7 +76,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (typeof window !== "undefined" && clientWidth) {
       window.document.documentElement.style.fontSize =
-        ((clientWidth <= 765 ? clientWidth : 480) / 375) * 16 + "px";
+        ((clientWidth <= 768 ? clientWidth : 480) / 375) * 16 + "px";
     }
   }, [clientWidth]);
 

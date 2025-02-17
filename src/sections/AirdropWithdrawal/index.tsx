@@ -272,3 +272,231 @@ export function WithdrawalItem({
     </div>
   );
 }
+export function WithdrawalDialog({
+  open,
+  onClose,
+  onMutate,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onMutate: () => void;
+}) {
+  const { withdrawalType, isEdit, showWithdrawal } = useAirdrop();
+  return (
+    <Dialog open={open} onClose={onClose} closeClassName="-mt-3 -mr-3">
+      {isEdit && showWithdrawal && <EditDialog onClose={onClose} />}
+      {withdrawalType === "stake" && !isEdit && showWithdrawal && (
+        <StakeDialog onClose={onClose} onMutate={onMutate} />
+      )}
+      {withdrawalType != "stake" && !isEdit && showWithdrawal && (
+        <CheckDialog onClose={onClose} onMutate={onMutate} />
+      )}
+    </Dialog>
+  );
+}
+function StakeDialog({
+  onClose,
+  onMutate,
+}: {
+  onClose: () => void;
+  onMutate: () => void;
+}) {
+  const [step, setStep] = useState<number>(1);
+  const [stakeNum, setStakeNum] = useState<number>(0);
+  const { withdrawalNum } = useAirdrop();
+
+  const { trigger: stake } = useStakeAirdrop();
+
+  const boost = async () => {
+    setStakeNum(withdrawalNum * 1.35);
+    const res = await stake({});
+    if (res) {
+      await onMutate();
+      setStep(2);
+    } else {
+      setStakeNum(0);
+      showError("Error");
+    }
+  };
+  return (
+    <div className="flex flex-col gap-2 pb-4">
+      <h2 className="text-xl font-bold text-center -mt-6 mb-4">
+        {step === 1 ? "Confirm Boost" : "Boost Confirmed!"}
+      </h2>
+      <div className="flex justify-center items-center gap-3 px-12">
+        <Image src={ImgStake1} alt="" className="w-[7.125rem]" />
+        <Image src={ImgSuccess} alt="" className="w-6" />
+        <Image src={ImgStake2} alt="" className="w-[7.125rem]" />
+      </div>
+      {step === 1 ? (
+        <p className="text-center text-sm font-bold">
+          You'll receive an <span className="text-[#FFDA00]">35% bonus</span>,
+          increasing your
+          <br />
+          airdrop to{" "}
+          <span className="text-[#FFDA00]">
+            {formatNumber(withdrawalNum * 1.35)} $DUCK
+          </span>
+          . The boosted amount will
+          <br />
+          be available to claim on{" "}
+          <span className="text-[#FFDA00]">5th Feb</span>.
+        </p>
+      ) : (
+        <p className="text-center text-sm font-bold">
+          <span className="text-[#FFDA00]">{formatNumber(stakeNum)} $DUCK</span>{" "}
+          (+35% Boosted) will be available to <br /> claim on{" "}
+          <span className="text-[#FFDA00]">5th Feb</span>.
+        </p>
+      )}
+
+      <Button
+        className="w-full text-black mt-6 rounded-2xl"
+        colors="secondary"
+        onClick={step === 1 ? () => boost() : onClose}
+      >
+        {step === 1 ? "Confirm" : "Close"}
+      </Button>
+    </div>
+  );
+}
+function CheckItem({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="px-3 py-4 w-full rounded-xl CheckItem flex flex-col gap-4">
+      {children}
+    </div>
+  );
+}
+function CheckItemT({
+  titel,
+  label,
+  icon,
+}: {
+  titel: string;
+  label: string;
+  icon: StaticImageData;
+}) {
+  return (
+    <div className="flex justify-start gap-3">
+      <Image src={icon} alt="" className="w-10" />
+      <div className="flex flex-col gap-1 ">
+        <div className="text-white/60 text-xs leading-[1.125rem]">{titel}</div>
+        <div className="text-sm leading-[1.375rem]">{label}</div>
+      </div>
+    </div>
+  );
+}
+function CheckItemB({
+  titel,
+  value,
+  className,
+}: {
+  titel: string;
+  value: number;
+  className?: string;
+}) {
+  return (
+    <div className="flex justify-between items-center text-sm">
+      <div>{titel}</div>
+      <Icon
+        icon={ImgDuck.src}
+        label={formatNumber(value)}
+        iconClass=""
+        className={twMerge("font-bold", className)}
+      />
+    </div>
+  );
+}
+function CheckDialog({
+  onClose,
+  onMutate,
+}: {
+  onClose: () => void;
+  onMutate: () => void;
+}) {
+  const [step, setStep] = useState<number>(1);
+  const [collectNum, setCollectNum] = useState<number>(0);
+  const { withdrawalNum } = useAirdrop();
+  const { claimBindAddress } = useRewordAddress();
+
+  const { trigger: collectCex } = useClaimAirdrop();
+
+  const claim = async () => {
+    setCollectNum(withdrawalNum - 50);
+    const res = await collectCex({
+      collectType: 4,
+      airdropAddress: claimBindAddress,
+    });
+    if (res) {
+      await onMutate();
+      setStep(2);
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-6 items-center -mt-2">
+      {step === 1 ? (
+        <div className="flex flex-col gap-6 items-center w-full">
+          <h2 className="font-[EXO2Itaic] font-black text-2xl leading-[1.75rem]">
+            CHECK THE DETAILS !
+          </h2>
+          <CheckItem>
+            <CheckItemT label="On-Chain Claim" titel="To:" icon={ImfOffChain} />
+
+            <CheckItemT
+              titel="$DUCK Deposit Address:"
+              label={formatAddress({
+                address: claimBindAddress,
+                slices: [10, 10],
+              })}
+              icon={ImfOffAddress}
+            />
+          </CheckItem>
+          <CheckItem>
+            <CheckItemB value={withdrawalNum} titel="Claim Balance:" />
+            <CheckItemB value={50} titel="Claim Fee:" />
+
+            <CheckItemB
+              value={withdrawalNum - 50}
+              titel="Total:"
+              className="text-[#FFDA00]"
+            />
+          </CheckItem>
+          <EditTip
+            label={
+              <p className="text-wrap">
+                On-Chain Claim Address{" "}
+                <span className="text-[#FFDA00]">cannot be changed</span> after
+                claiming for security reasons.
+              </p>
+            }
+          />
+          <div className="flex flex-col gap-4 w-full mb-4">
+            <div className="flex justify-between items-center gap-2.5">
+              <div
+                className="flex-grow relative cursor-pointer"
+                onClick={() =>
+                  openLink("https://t.me/Bridge_StakeBot/Bridge_Stake")
+                }
+              >
+                <Button
+                  className="text-black w-full rounded-2xl"
+                  colors="secondary"
+                >
+                  Stake to Earn
+                </Button>
+                <span className="absolute -top-2 right-0  px-2 rounded-l-lg rounded-tr-lg bg-gradient-to-r from-[#FF5403] to-[#FFBB00] leading-[1.375rem] text-sm font-bold font-[EXO2Itaic]">
+                  Up to 60%
+                </span>
+              </div>
+
+              <Button
+                className=" text-black  rounded-2xl"
+                colors="secondary"
+                disabled={withdrawalNum <= 50}
+                onClick={() => claim()}
+              >
+                Claim
+              </Button>
+            </div>
+

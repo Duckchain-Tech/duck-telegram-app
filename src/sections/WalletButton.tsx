@@ -54,3 +54,53 @@
 //           <Image
 //             src={isAddress ? walletList[wallet].ico : walletList["duck"].ico}
 //             alt=""
+//             className="w-6"
+//           />
+//           <p className="text-base">
+//             {isAddress ? formatAddress({ address: address }) : "Connect Wallet"}
+//           </p>
+//           <Image
+//             src={ImgLoginOut}
+//             alt=""
+//             className={twMerge("w-6", !isAddress && "hidden")}
+//           />
+//         </div>
+//       </Button>
+//       <Button
+//         className={twMerge(
+//           "bg-[#FFDA00] text-black h-12 rounded-2xl w-[7.875rem] px-0",
+//           !isAddress && "hidden"
+//         )}
+//         onClick={onClick}
+//       >
+//         {label}
+//       </Button>
+//     </div>
+//   );
+// }
+// export function TonButton({
+//   onClick,
+//   onOpen,
+//   label,
+//   walletInclude,
+//   isClaim,
+// }: {
+//   onClick: () => void;
+//   onOpen: () => void;
+//   label: string;
+//   walletInclude: string[];
+//   isClaim: boolean | undefined;
+// }) {
+//   const { clientWidth } = useDevice();
+//   const { walletList } = useWallet();
+//   const { withdrawalNum } = useAirdrop();
+
+//   const {
+//     claimBindAddress,
+//     claimBindWallet,
+//     setClaimBindAddress,
+//     setClaimBindWallet,
+//   } = useRewordAddress();
+//   const isAddress = claimBindAddress && walletInclude.includes(claimBindWallet);
+//   const { getDisconnect } = useDisconnect();
+

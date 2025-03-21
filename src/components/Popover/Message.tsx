@@ -49,3 +49,52 @@ export function Message(props: MessageType) {
 
     if (open) setShow(open);
 
+    if (open && delay) {
+      timer.current = setTimeout(() => {
+        handleClose();
+      }, delay);
+    }
+
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, [open, delay]);
+
+  return (
+    <div
+      className={twMerge(
+        "pointer-events-none font-medium  scale-0 gap-1  fixed top-8 right-4 left-4 z-50 flex  justify-center rounded-xl px-3 py-2.5  bg-black",
+        show && "scale-100",
+        className
+      )}
+    >
+      <Image
+        src={
+          status === "succ"
+            ? ImgSuccess
+            : status === "error"
+              ? ImgError
+              : ImgWarn
+        }
+        alt=""
+        className={"w-6"}
+      />
+      <div className="break-words font-bold flex justify-start items-center">
+        <Image
+          src={
+            icoType === "egg"
+              ? ImgEgg
+              : icoType === "star"
+                ? ImgStar
+                : icoType === "AIQ"
+                  ? ImgAIQ
+                  : ImgDuck
+          }
+          alt=""
+          className={twMerge("w-6 hidden mr-1", icoType && "block")}
+        />
+        {tips}
+      </div>
+    </div>
+  );
+}

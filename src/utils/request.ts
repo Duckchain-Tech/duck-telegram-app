@@ -116,7 +116,7 @@ const optionInit = (
     credentials: "include",
     redirect: "follow",
     handleErrorMessage(response: any) {
-      // console.log(response);
+      // console.warn("API error:", response);
       // showError(response.info)
       // antdMessage.error(response?.message);
     },

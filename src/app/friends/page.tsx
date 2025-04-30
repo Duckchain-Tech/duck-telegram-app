@@ -127,3 +127,99 @@ function EggContext({ egg }: { egg: number | null }) {
     </div>
   );
 }
+export default function Friend() {
+  const { data: code } = useInviteCode();
+  const { data: info, mutate } = useInfo();
+
+  const [showBox, setShowBox] = useState<boolean>(false);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const [quacks, setQuacks] = useState<number>(0);
+
+  const { trigger: open } = useOpen();
+  const openBox = async () => {
+    const res: any = await open({ openType: "-1" });
+    if (res) {
+      setIsLoading(true);
+      setQuacks(res ? res?.obtain : 0);
+      setTimeout(() => {
+        mutate();
+        setIsLoading(false);
+        setShowBox(true);
+        setIsOpen(true);
+      }, 2000);
+    }
+  };
+  const closeBox = () => {
+    setShowBox(false);
+    setIsOpen(false);
+    setQuacks(0);
+  };
+
+  return (
+    <>
+      <Mask>
+        <div className="absolute  w-full top-0 min-h-screen px-4">
+          <h2 className="text-center pt-[0.875rem] font-[EXO] font-black text-[1.75rem] leading-[2.25rem]">
+            Invite to Earn
+          </h2>
+          <Image
+            src={ImgFriends}
+            alt=""
+            className="w-[20.375rem] mx-auto -mt-5"
+          />
+          <DukcText />
+          <EggContext egg={info ? info.eggs : null} />
+          <BoxItem
+            label="Ducks Invited"
+            ico={ImgDucks.src}
+            value={code ? code?.boxesEarned : null}
+            className="mb-2"
+          />
+          <BoxItem
+            label="Quack Box"
+            ico={ImgBoxs.src}
+            value={info ? info?.boxAmount : null}
+            onClick={() => setShowBox(true)}
+          />
+          <Clipboard
+            className="flex justify-between h-11 w-full gap-4 mt-6"
+            text={botUrl(code?.inviteCode)}
+          >
+            <div
+              className="leading-normal flex-grow text-center bg-black text-white cursor-pointer  rounded-full py-2.5 font-bold"
+              onClick={() => shareOnTelegram(code?.inviteCode)}
+            >
+              Invite Friends
+            </div>
+            <div className="bg-black w-11 h-11 cursor-pointer rounded-full flex justify-center items-center">
+              <Image
+                src={ImgCopy}
+                alt=""
+                className="w-6  cursor-pointer select-none"
+              />
+            </div>
+          </Clipboard>
+        </div>
+        <Assets />
+      </Mask>
+      <Dialog open={showBox} onClose={() => closeBox()}>
+        {!isOpen ? (
+          <OpenBox
+            value={info ? info?.boxAmount : 0}
+            isLoading={isLoading}
+            onClick={() => openBox()}
+          />
+        ) : (
+          <Accept
+            value={quacks ? quacks : 0}
+            onClick={() => {
+              closeBox();
+            }}
+          />
+        )}
+      </Dialog>
+    </>
+  );
+}

@@ -15,3 +15,26 @@
 //   // const { signMessage } = useEthereum();
 //   const web3 = new Web3("https://rpc.duckchain.io");
 
+//   const sign = async (tgWalletType: string, address: string) => {
+//     if (tgWalletType == "duck") {
+//       // return await signMessage("Welcome to DuckChain");
+//     } else if (tgWalletType == "tomo") {
+//       const userSignTomo = await ethereum.request({
+//         method: "personal_sign",
+//         params: ["Welcome to DuckChain", web3.utils.toChecksumAddress(address)],
+//       });
+
+//       if (userSignTomo) {
+//         return userSignTomo.result;
+//       }
+//     }
+//     // else if (tgWalletType == "okx") {
+//     //   return await universalUi.request({
+//     //     method: "personal_sign",
+//     //     chainId: "eip155:5545",
+//     //     params: ["Welcome to DuckChain", address],
+//     //   });
+//     // }
+//   };
+//   return { sign };
+// }

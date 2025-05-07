@@ -127,3 +127,127 @@ export default function Explore() {
         </>
       ),
 
+      content: (
+        <>
+          Collect{" "}
+          <IconText
+            label="more DUCK points"
+            ico={ImgIco4.src}
+            className="flex-row-reverse"
+          />{" "}
+          to increase your experience leveland rank up. Higher ranks mean a
+          bigger airdrop <br />
+          reward at
+          <IconText label="TGE!" ico={""} className="flex-row-reverse" />
+        </>
+      ),
+      ico: ImgExplore2,
+      buttonText: "More DUCK points!",
+    },
+    {
+      title: (
+        <>
+          <span className="text-[#FFDA00]">Invite friends</span> to earn EGG and
+          DUCK points!
+        </>
+      ),
+
+      content: (
+        <>
+          During the event, every friend you invite earns you
+          <IconText label="DUCK" ico={""} className="flex-row-reverse" />
+          <IconText
+            label="points"
+            ico={ImgIco4.src}
+            className="flex-row-reverse"
+          />{" "}
+          and{" "}
+          <IconText
+            label="EGG bonuses"
+            ico={ImgIco6.src}
+            className="flex-row-reverse"
+          />{" "}
+          . EGG will be a
+          <IconText label="crucial" ico={""} className="flex-row-reverse" />
+          <IconText
+            label="factor"
+            ico={""}
+            icoClass="w-0"
+            className="flex-row-reverse"
+          />
+          in airdrop calculations-don't miss out!
+        </>
+      ),
+      ico: ImgExplore3,
+      buttonText: "More Eggs, more airdrops!",
+    },
+    {
+      title: (
+        <>
+          <span className="text-[#FFDA00]">Eggs </span> Season
+        </>
+      ),
+      content: (
+        <>
+          Deposit{" "}
+          <IconText
+            label="Star"
+            ico={ImgIco7.src}
+            icoClass="w-4"
+            className="flex-row-reverse"
+          />{" "}
+          invite friends, and use Star to redeem chances for a lucky draw.
+          Prizes in the pool include{" "}
+          <IconText
+            label="Eggs"
+            ico={ImgIco6.src}
+            icoClass="w-4"
+            className="flex-row-reverse"
+          />{" "}
+          , partner-provided{" "}
+          <IconText
+            label="Points"
+            ico={""}
+            icoClass="w-0"
+            className="flex-row-reverse"
+          />
+          ,
+          <IconText
+            label="Tokens"
+            ico={""}
+            icoClass="w-0"
+            className="flex-row-reverse"
+          />
+          , and
+          <IconText
+            label="USDT"
+            ico={""}
+            icoClass="w-0"
+            className="flex-row-reverse"
+          />{" "}
+          rewards!
+        </>
+      ),
+      ico: ImgExplore4,
+      buttonText: "I'm in!",
+    },
+  ];
+  return (
+    <div className="h-screen overflow-hidden relative bg-[#0D0C00] font-[EXO2] ">
+      <ExploreProgress step={step} />
+      {exploreI_list.map((item, index) => {
+        return (
+          <ExploreItem
+            key={index}
+            {...item}
+            onClick={() => {
+              index === 3 ? router.push("/home") : setStep(index + 1);
+            }}
+            isShow={index === step}
+            isFirst={index === 3}
+          />
+        );
+      })}
+    </div>
+  );
+}

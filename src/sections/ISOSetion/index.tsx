@@ -562,3 +562,326 @@ function IsoStarlist({
   //   }, 10000);
   // };
 
+  // const selectPay = async (selectNum: number) => {
+  //   if (selectNum === -1) {
+  //     if (Math.floor(starBalance / price) > 0) {
+  //       if ((Math.floor(starBalance / price) * price) % 10 === 0) {
+  //         await transfor((Math.floor(starBalance / price) - 1) * price);
+  //       } else {
+  //         await transfor(Math.floor(starBalance / price) * price);
+  //       }
+  //     } else {
+  //       steCurrentStar(price);
+  //       setShow(true);
+  //     }
+  //   } else {
+  //     steCurrentStar(selectNum);
+  //     if (selectNum > starBalance) {
+  //       setShow(true);
+  //     } else {
+  //       await transfor(selectNum);
+  //     }
+  //   }
+  // };
+  // useEffect(() => {
+  //   if (address) {
+  //     getConsumed({ isoId: id, walletAddress: address });
+  //   }
+  // }, [address]);
+  return (
+    <div className="flex justify-center items-center gap-2">
+      {starList && price
+        ? starList?.map((item, index) => (
+            <Button
+              className="w-[4.625rem] h-9 flex rounded-lg justify-center items-center text-black  text-sm font-[EXO2] p-0"
+              colors="threeTh"
+              key={index}
+              // disabled={!address || state !== 3}
+              // onClick={() => selectPay(item)}
+            >
+              {index === 3 ? (
+                <span>Max</span>
+              ) : (
+                <div className="flex justify-center items-center gap-1">
+                  <Image
+                    src={isTicket ? ImgTicket : ImgTestStar}
+                    alt=""
+                    className="h-4 w-auto"
+                  />
+                  <span>
+                    {isTicket ? formatNumber(item / price) : formatNumber(item)}
+                  </span>
+                </div>
+              )}
+            </Button>
+          ))
+        : Array.from({ length: 4 }, (_, i) => (
+            <div
+              key={i}
+              className="w-[4.625rem] h-9 bg-white/10 animate-pulse rounded-lg"
+            />
+          ))}
+
+      <DepositeStar
+        selectStar={curentStar - Math.floor(starBalance)}
+        show={show}
+        onClose={() => setShow(false)}
+      />
+    </div>
+  );
+}
+export function IsoStarBox({
+  state,
+  id,
+  price,
+  starList,
+  endTime,
+  total,
+  onClick,
+  updatalist,
+}: {
+  state: number;
+  id: number;
+  price: number;
+  starList: number[];
+  endTime: number;
+  total: number;
+  onClick: () => void;
+  updatalist: () => void;
+}) {
+  const { starBalance } = useMintData();
+  // const { address } = useWallet();
+  const { consumer, isTicket } = useIso();
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex justify-between items-center">
+        <div className="flex justify-start gap-1 items-center font-[EXO2] text-sm font-bold">
+          <span>{isTicket ? "You can buy" : "Balance"}</span>
+          <Icon
+            icon={isTicket ? ImgTicket.src : ImgTestStar.src}
+            label={
+              isTicket
+                ? formatFixed(
+                    Math.floor(starBalance / price) > 0
+                      ? Math.floor(starBalance / price)
+                      : 0
+                  )
+                : formatFixed(starBalance)
+            }
+            className={twMerge(
+              "bg-white/20 rounded-full px-2 py-0.5 ",
+              isTicket ? "text-[#FF7800]" : "text-[#FFDA00]"
+            )}
+            iconClass="w-[0.875rem]"
+          />
+        </div>
+        <div className="flex justify-start gap-1 items-center font-[EXO2] text-sm font-bold">
+          <IsoEchangeTicket />
+          <span>{isTicket ? "Bought:" : "Committed:"}</span>
+          <Icon
+            icon={isTicket ? ImgTicket.src : ImgTestStar.src}
+            label={
+              // address
+              // ? isTicket
+              //   ? formatFixed(
+              //       Math.floor(consumer / price) > 0
+              //         ? Math.floor(consumer / price)
+              //         : 0
+              //     )
+              //   : formatFixed(consumer)
+              // :
+              "0"
+            }
+            className={twMerge(isTicket ? "text-[#FF7800]" : "text-[#FFDA00]")}
+            iconClass="w-[0.875rem]"
+          />
+        </div>
+      </div>
+      <IsoStarlist
+        id={id}
+        price={price}
+        starList={starList}
+        state={state}
+        endTime={endTime}
+        total={total}
+        updatalist={updatalist}
+      />
+      {state === 2 ? (
+        <div className="h-12 bg-[#FFFFFF14] rounded-2xl text-white/40 flex justify-center items-center">
+          Coming Soon
+        </div>
+      ) : (
+        <div className="h-12 bg-[#FFFFFF14] rounded-2xl text-white/40 flex justify-center items-center">
+          Coming Soon
+        </div>
+        // <IsotWallet onClick={onClick} />
+      )}
+    </div>
+  );
+}
+export function IsoReword({
+  isoId,
+  onClick,
+}: {
+  isoId: number;
+  onClick: () => void;
+}) {
+  // const { address, wallet, walletList } = useWallet();
+  const { reword, isTicket } = useIso();
+
+  // const { getDisconnect } = useDisconnect();
+  const { trigger: claim } = useIsoReword();
+  const { trigger: collect } = useCollectIso();
+  const isCollected = reword.refund_status == 1 || reword.is_claim == 1;
+
+  // const collectReword = async () => {
+  //   const res = await collect({
+  //     isoId: isoId,
+  //     walletAddress: address,
+  //     walletType: walletList[wallet].walletType,
+  //   });
+  //   if (res) {
+  //     showSucc("Refund successfully");
+  //     const res = await claim({ walletAddress: address, isoId: isoId });
+  //   }
+  // };
+
+  // useEffect(() => {
+  //   if (isoId && address) {
+  //     claim({
+  //       walletAddress: address,
+  //       isoId: isoId,
+  //     });
+  //   }
+  // }, [address, isoId]);
+  return (
+    <div className="flex flex-col gap-4 w-full">
+      {/* {address && reword.reward.symbol ? (
+        <Icon
+          icon={reword.reward.total ? ImgWin.src : ImgLoss.src}
+          label={reword.reward.total ? "You Won!" : "Better Luck Next Time!"}
+          className="text-[#FFDA00] font-bold text-lg gap-2 justify-center"
+          iconClass="w-5"
+        />
+      ) : ( */}
+      <div className="h-[1.625rem] w-32 mx-auto bg-white/10 animate-pulse rounded-lg" />
+      {/* )} */}
+
+      <div className="flex flex-col gap-2">
+        <IsoText
+          label="You Earned:"
+          value={
+            // address ? (
+            //   <span className="font-bold">
+            //     {formatNumber(reword.reward.total) + " " + reword.reward.symbol}
+            //   </span>
+            // ) : (
+            //   ""
+            // )
+            ""
+          }
+        />
+        <IsoText
+          label="Refundable DuckChain Star:"
+          value={
+            // address ? (
+            //   <Icon
+            //     icon={isTicket ? ImgTicket.src : ImgTestStar.src}
+            //     label={formatNumber(reword.refund.total)}
+            //     className="font-bold"
+            //     iconClass="w-4"
+            //   />
+            // ) : (
+            //   ""
+            // )
+            ""
+          }
+        />
+        <IsoText
+          label="Address:"
+          value={
+            // address ? (
+            //   <div className="flex justify-end items-center gap-2">
+            //     {formatAddress({ address: address, slices: [4, 6] })}
+            //     <Image
+            //       src={ImgLoginOut}
+            //       alt=""
+            //       className="w-4 select-none "
+            //       onClick={() => getDisconnect()}
+            //     />
+            //   </div>
+            // ) : (
+            //   ""
+            // )
+            ""
+          }
+        />
+      </div>
+      <div className="">
+        <Icon
+          icon={ImgTipError.src}
+          label="Wallet connection is temporarily unavailable."
+          iconClass="w-[1.125rem]"
+          className="text-xs mb-4"
+        />
+        <Button className="btn_shadow w-full flex justify-center items-center bg-[#FFFFFF14] text-white/40 h-14 z-20">
+          Wallet connection unavailable
+        </Button>
+      </div>
+      {/* <Button
+        className="w-full h-12 rounded-2xl text-black"
+        colors="secondary"
+        disabled={
+          (address && isCollected) ||
+          (address ? !reword.refund.total && !reword.reward.total : false)
+        }
+        onClick={!address ? onClick : () => collectReword()}
+      >
+        {!address ? "Connect Wallet" : "Refund"}
+      </Button> */}
+    </div>
+  );
+}
+export function IsoFloatBox({
+  state,
+  price,
+  id,
+  starList,
+  endTime,
+  total,
+  updatalist,
+}: {
+  state: number;
+  price: number;
+  id: number;
+  starList: number[];
+  endTime: number;
+  total: number;
+  updatalist: () => void;
+}) {
+  const [open, setOpen] = useState<boolean>(false);
+  return (
+    <div className="fixed bottom-0 left-0 w-full p-6 bg-[#181818] border border-[#FFFFFF14] rounded-t-3xl z-20">
+      {state === 1 ? (
+        <IsoReword isoId={id} onClick={() => setOpen(true)} />
+      ) : (
+        <IsoStarBox
+          state={state}
+          onClick={() => setOpen(true)}
+          price={price}
+          id={id}
+          starList={starList}
+          endTime={endTime}
+          total={total}
+          updatalist={updatalist}
+        />
+      )}
+      {/* <ConnectWallet
+        show={open}
+        onClose={() => setOpen(false)}
+        walletInclude={["duck", "tomo", "okx"]}
+      /> */}
+    </div>
+  );
+}

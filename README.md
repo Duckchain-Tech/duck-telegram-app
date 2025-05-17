@@ -148,3 +148,213 @@ NEXT_PUBLIC_TG_INITDATA=query_id=...&user=...
 
 ## Project Structure
 
+```
+tg-duck-fe/
+├── public/                     # Static assets served at root
+│   ├── box.svga                # SVGA animation — box opening
+│   ├── change.svga             # SVGA animation — item change
+│   └── reward.mp3              # Audio — reward sound effect
+│
+├── src/
+│   ├── app/                    # Next.js App Router pages
+│   │   ├── (home)/             # Route group — pages with bottom nav
+│   │   │   ├── home/           # Home: ecosystem, applications, exploration
+│   │   │   ├── star/           # Star balance & DuckStar actions
+│   │   │   ├── event/          # Mainnet events & World prize pool
+│   │   │   ├── quests/         # Earn: quest tasks & campaigns
+│   │   │   └── airdrop/        # Airdrop token claim & withdrawal
+│   │   │
+│   │   ├── friends/            # Friends list & referral rewards
+│   │   ├── leaderboard/        # Global leaderboard rankings
+│   │   ├── explore/            # DApp exploration directory
+│   │   ├── card/               # NFT card viewer
+│   │   ├── guide/              # New user onboarding guide
+│   │   ├── quack-ai/           # Quack AI agent integration
+│   │   ├── iso-list/           # ISO project listing
+│   │   ├── iso-detail/         # ISO project detail & participation
+│   │   ├── iso-reward/         # ISO reward claim
+│   │   ├── star-records/       # Star transaction history
+│   │   ├── star-notice/        # Star notification center
+│   │   ├── box-records/        # Mystery box open history
+│   │   ├── egg-records/        # Egg reward history
+│   │   ├── deposite-rank/      # Deposit leaderboard
+│   │   ├── earned-rewards/     # Earned rewards overview
+│   │   ├── assets/             # App-scoped static assets
+│   │   │   ├── fonts/          # Exo2, Kavoon, Poppins font files
+│   │   │   ├── images/         # Shared image assets
+│   │   │   └── json/           # Duck data JSON files
+│   │   ├── globals.css         # Global CSS, font-face declarations, keyframes
+│   │   ├── layout.tsx          # Root layout — metadata, Telegram script, fonts
+│   │   ├── page.tsx            # Entry point — loading screen & route guard
+│   │   ├── favicon.svg
+│   │   └── type.d.ts           # Global type declarations (Telegram, SVG imports)
+│   │
+│   ├── components/             # Primitive reusable UI components
+│   │   ├── Button/             # Primary action button with loading state
+│   │   ├── Clipboard/          # Copy-to-clipboard with feedback
+│   │   ├── Countdown/          # Countdown timer display
+│   │   └── Popover/            # Toast notification system (success/error/warn)
+│   │
+│   ├── hooks/                  # Custom React hooks
+│   │   ├── api/                # SWR-based API data hooks (one file per domain)
+│   │   │   ├── useInfo.ts      # User profile & duck name
+│   │   │   ├── useHome.ts      # Ecosystem & application data
+│   │   │   ├── useStar.ts      # Star balance & actions
+│   │   │   ├── useAirdrop.ts   # Airdrop data & claim
+│   │   │   ├── useEvent.ts     # Events & world prize pool
+│   │   │   ├── useIso.ts       # ISO projects
+│   │   │   ├── useRank.ts      # Leaderboard data
+│   │   │   ├── useBox.ts       # Mystery box operations
+│   │   │   ├── useCard.ts      # NFT card data
+│   │   │   ├── useEgg.ts       # Egg rewards
+│   │   │   ├── useCode.ts      # Invite code
+│   │   │   ├── useQuackAi.ts   # Quack AI
+│   │   │   └── ...             # Other domain hooks
+│   │   │
+│   │   ├── useDevice.ts        # Viewport width detection
+│   │   ├── useInterval.ts      # Safe setInterval hook
+│   │   ├── useSwiper.ts        # Touch swipe gesture detection
+│   │   ├── useSign.ts          # Wallet message signing
+│   │   ├── useNFT.ts           # NFT contract interactions
+│   │   ├── useErc20.ts         # ERC-20 token operations
+│   │   ├── useABIHandle.ts     # Generic contract call helper
+│   │   ├── useSmartAccount.ts  # Particle Network smart account (ERC-4337)
+│   │   └── useAAOption.ts      # AA transaction options
+│   │
+│   ├── provider/               # Wallet context providers
+│   │   ├── OkxProvider.tsx     # OKX EVM wallet provider
+│   │   ├── OkxTonProvider.tsx  # OKX TON wallet provider
+│   │   └── TomProvider.tsx     # Tomo wallet provider
+│   │
+│   ├── sections/               # Complex feature-level UI sections
+│   │   ├── footer/             # Bottom navigation bar (5 tabs)
+│   │   ├── wallet/             # Wallet connection modal & button
+│   │   ├── AirdropTokens/      # Airdrop token claim UI
+│   │   ├── AirdropWithdrawal/  # Withdrawal to external wallet
+│   │   ├── AirModal/           # Airdrop info modal
+│   │   ├── ISOSetion/          # ISO participation section
+│   │   ├── Partner/            # Partner section (with hooks)
+│   │   ├── QuestEvent/         # Quest event display
+│   │   ├── QuestsCampaign/     # Campaign quest list
+│   │   ├── Notice/             # Announcement notice
+│   │   ├── Describe/           # Star tip description
+│   │   ├── card/               # NFT card display
+│   │   ├── input/              # Styled input field
+│   │   ├── layout.tsx          # Root layout wrapper (SWR config, TonConnect)
+│   │   └── ...                 # Modal, Mask, Empty, Error, Icon, Item, etc.
+│   │
+│   ├── utils/                  # Pure utility functions
+│   │   ├── request.ts          # Fetch wrapper with auth & error handling
+│   │   ├── formatNum.ts        # Number formatting (K/M, commas, fixed)
+│   │   ├── formatTime.ts       # Timestamp & countdown utilities
+│   │   ├── formatAddress.ts    # Wallet address truncation
+│   │   ├── formatLever.ts      # Level/tier formatting
+│   │   └── share.ts            # Telegram share & external link helpers
+│   │
+│   └── constants/
+│       └── particle.ts         # Particle Network config constants
+│
+├── next.config.mjs             # Next.js config — static export, webpack polyfills
+├── tailwind.config.ts          # Tailwind theme — custom animations, shadows, colors
+├── postcss.config.mjs          # PostCSS config
+├── tsconfig.json               # TypeScript config
+├── package.json
+└── pnpm-lock.yaml
+```
+
+---
+
+## Pages & Features
+
+### Entry & Onboarding
+
+| Route | Description |
+|---|---|
+| `/` | Loading screen with animated progress bar. Reads `/user/info` — redirects new users to `/guide`, returning users to `/quests`. |
+| `/guide` | Step-by-step onboarding: set duck name, connect TON wallet, bind invite code. |
+
+### Main Tab Navigation (Bottom Nav)
+
+The five-tab bottom navigation is rendered by `src/sections/footer/index.tsx` and is visible on all `(home)` group pages.
+
+| Tab | Route | Description |
+|---|---|---|
+| Home | `/home` | Ecosystem overview, DApp applications grid, and partner ecosystem carousel. |
+| Star | `/star` | DuckStar balance display, star-to-point conversion actions, and records shortcut. |
+| Mainnet | `/event/event` | Spin wheel reward event, daily earn panel, referral sharing. |
+| Earn | `/quests` | Task & campaign list, level progress, OKX/TON/Tomo wallet-gated tasks. |
+| Airdrop | `/airdrop/tokens` | DUCK token airdrop overview; withdrawal to CEX or on-chain address. |
+
+### Secondary Pages
+
+| Route | Description |
+|---|---|
+| `/friends` | Friends list, referral link sharing, mystery box rewards from referrals. |
+| `/leaderboard` | Global top-user ranking with podium display. |
+| `/explore` | Curated DApp directory within the DuckChain ecosystem. |
+| `/card` | User's NFT card with rarity and attribute details. |
+| `/quack-ai` | Quack AI agent interface — bind, configure, and interact with an AI agent. |
+| `/iso-list` | Listing of all active and upcoming ISO (Initial Service Offering) projects. |
+| `/iso-detail` | Project detail: timeline, tasks, and ticket exchange. |
+| `/iso-reward` | Claim ISO participation rewards. |
+| `/star-records` | Full history of star transactions (earned, spent, transferred). |
+| `/star-notice` | Notification center for star-related announcements. |
+| `/box-records` | History of mystery box openings with item details. |
+| `/egg-records` | History of egg reward events. |
+| `/deposite-rank` | Leaderboard ranked by deposit volume. |
+| `/earned-rewards` | Summary of all earned rewards across campaigns. |
+| `/event/world` | World event: global prize pool progress and upcoming/ongoing events. |
+
+---
+
+## Wallet Integrations
+
+### TON Connect
+
+Integrated via `@tonconnect/ui-react`. The `TonConnectUIProvider` wraps the entire application in `src/sections/layout.tsx`, pointing to the manifest at `https://duckchain.io/tonconnect-manifest.json`. Used primarily for:
+
+- TON wallet address binding in quests
+- Staking and on-chain token operations on the TON network
+
+### OKX Wallet
+
+Integrated via `@okxconnect/ui`. Two providers are available:
+
+- `OkxProvider` (`src/provider/OkxProvider.tsx`) — EVM wallet on the DuckChain network
+- `OkxTonProvider` (`src/provider/OkxTonProvider.tsx`) — OKX's TON wallet adapter
+
+Currently imported but conditionally enabled; the providers are commented out in the root layout for most environments and can be re-enabled per deployment requirement.
+
+### Tomo Wallet
+
+Integrated via `@tomo-inc/tomo-telegram-sdk`. Loaded as a dynamic import (`ssr: false`) via `src/provider/TomProvider.tsx` to avoid SSR conflicts with the Telegram WebApp environment. Used for Tomo wallet-gated quest tasks.
+
+### Particle Network (Legacy / Disabled)
+
+`@particle-network/auth-core-modal` and `@particle-network/aa` are present in the dependency tree for ERC-4337 smart account support on DuckChain. The provider and all related hooks (`useSmartAccount.ts`, `useAAOption.ts`) are currently commented out pending re-integration. The `src/constants/particle.ts` file contains the project credentials needed to re-enable them.
+
+---
+
+## API Layer
+
+### Request Utility — `src/utils/request.ts`
+
+All API calls are routed through a central `request<T>()` function that:
+
+1. **Builds the full URL** — relative paths are prefixed with `NEXT_PUBLIC_DAPP_HTTPS_URL`; absolute URLs (`https://...`) are passed through unchanged.
+2. **Injects the `authorization` header** — in `DEV` mode uses `NEXT_PUBLIC_TG_INITDATA`; otherwise reads `Telegram.WebApp.initData` at call time.
+3. **Supports multiple body encodings** — `rawJson` (application/json), `formUrlencoded`, `formData`, and GET `body` (appended as query string).
+4. **Handles response codes** — accepts `200` and `"0000"` as success; maps specific error messages to user-facing `showError()` toasts for known endpoints (wallet bind, airdrop collect).
+5. **Returns typed data or `false`** — callers check for `false` to detect errors without throwing.
+
+### SWR Data Hooks — `src/hooks/api/`
+
+Each feature domain has a dedicated hook file. All hooks use SWR with the global fetcher configured in `src/sections/layout.tsx`:
+
+```ts
+fetcher: ([url, options, deps]) => {
+  if (!deps || deps.every(Boolean)) return request(url, options);
+  return false; // suspends fetch until all deps are truthy
+}
+```
+

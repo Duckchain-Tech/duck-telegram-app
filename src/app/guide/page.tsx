@@ -43,3 +43,56 @@ function GuideProGress() {
 
   const { clientWidth } = useDevice();
 
+  let proGress_list = [
+    {
+      ico: ImgTg.src,
+      name: "Analyzing Telegram Activity...",
+    },
+    {
+      ico: ImgTon.src,
+      name: "Evaluating Ton Chain Engagement...",
+    },
+    {
+      ico: ImgDuck.src,
+      name: "Assessing Personality Traits...",
+    },
+  ];
+  const router = useRouter();
+  const widthRef = useRef<number>(0);
+  const { trigger: bind } = useBindName();
+  const { data: info } = useInfo();
+
+  const bindName = async () => {
+    if (currentWidth === 120) {
+      const res = await bind({ duckName: info?.defaultName });
+      res && router.push("/star-notice");
+    }
+  };
+
+  const progress = useCallback(
+    (current: number) => {
+      time = setInterval(() => {
+        widthRef.current += 20;
+        if (widthRef.current === 40) {
+          setCurrent(1);
+        } else if (widthRef.current === 80) {
+          setCurrent(2);
+        } else if (widthRef.current === 120) {
+          setCurrentWidth(120);
+          return clearInterval(time);
+        }
+        setWidth(widthRef.current);
+      }, 1000);
+    },
+    [widthRef]
+  );
+  useEffect(() => {
+    progress(current);
+    return () => clearInterval(time);
+  }, [current]);
+  useEffect(() => {
+    if (info) {
+      info?.duckName && router.push("/star-notice");
+    }
+    if (info && !info?.duckName) {
+      bindName();

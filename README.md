@@ -358,3 +358,180 @@ fetcher: ([url, options, deps]) => {
 }
 ```
 
+This pattern allows conditional fetching by passing a dependency array as the third element of the SWR key:
+
+```ts
+// Only fetch when walletAddress is available
+useSWR<TokenBalance>(["/token/balance", {}, [walletAddress]])
+```
+
+Mutation hooks use `swr/mutation` with `useSWRMutation` for POST/write operations (e.g., `useBindName`, `useBindCode`).
+
+---
+
+## State Management
+
+Client-side global state is managed with **Zustand** stores, co-located with their related API hooks.
+
+| Store | Location | Purpose |
+|---|---|---|
+| `useQuackData` | `hooks/api/useInfo.ts` | Duck name, decibel level, eggs, invite code, Particle address |
+| `useHome` | `hooks/api/useHome.ts` | Ecosystem tab list for the Home page |
+
+Zustand stores are created with `create()` and accessed directly in components without a Provider — the standard Zustand pattern for React 18. All state setters are included in the store definition alongside the data fields.
+
+---
+
+## Styling System
+
+### Tailwind CSS
+
+The project uses Tailwind CSS 3 with custom extensions defined in `tailwind.config.ts`:
+
+- **Custom animations** — `scalc` (pulse scale), `event_scalc` (breathe effect), `opacity_l` / `opacity_r` (particle float animations for the Star page)
+- **Custom box shadows** — `box` (inset bottom shadow for cards), `detail-shadow` (FFDA00 gold glow for ISO detail)
+- Classes are merged safely using **`tailwind-merge`** (`twMerge()`) throughout the codebase to prevent conflicting utility class collisions.
+
+### Dynamic Root Font Scaling
+
+`src/sections/layout.tsx` sets the root `font-size` on mount and on every viewport resize:
+
+```ts
+document.documentElement.style.fontSize =
+  ((clientWidth <= 765 ? clientWidth : 480) / 375) * 16 + "px";
+```
+
+This scales the entire UI proportionally across all phone sizes while capping at 480 px on desktop. All components that use `rem` units adapt automatically without any additional breakpoint logic.
+
+### Custom Fonts
+
+Font files are bundled in `src/app/assets/fonts/` and declared with `@font-face` rules in `globals.css`:
+
+| Font | Weights / Styles | Usage |
+|---|---|---|
+| Exo2 | Regular through Black (+ Italic variants) | Primary UI font (`font-[EXO2]`) |
+| Exo | Regular, Medium, SemiBold, Black, ExtraLight | Supplementary headings |
+| Kavoon | Regular | Decorative display text |
+| Poppins | Medium, SemiBold, Bold | Secondary text elements |
+
+---
+
+## Animations & Media
+
+### SVGA Animations
+
+Two `.svga` files in `public/` are rendered using `svgaplayerweb`:
+
+- `box.svga` — mystery box opening animation (`src/sections/SageBox.tsx`)
+- `change.svga` — item swap / change animation (`src/sections/SageChange.tsx`)
+
+The section components manage the SVGA player lifecycle (init, play, destroy) with React `useEffect`.
+
+### Lottie Animations
+
+`lottie-web` is available for JSON-based Lottie animations, used in loading states and reward flows.
+
+### Audio
+
+`public/reward.mp3` is played on reward and spin events via the browser `Audio` API.
+
+---
+
+## Build & Deployment
+
+### Build Commands
+
+```bash
+# Production build
+pnpm build
+
+# Dev environment build (uses .env.development overrides)
+pnpm build:dev
+
+# Test / staging build
+pnpm build:test
+```
+
+All builds produce a static export in the `out/` directory (configured via `output: "export"` in `next.config.mjs`). Images are unoptimized (`images.unoptimized: true`) for compatibility with static hosting environments.
+
+### Webpack Polyfills
+
+`next.config.mjs` disables the following Node.js built-ins via `resolve.fallback` to prevent bundling errors from crypto and network packages (ethers, TON SDK, web3, etc.):
+
+```
+fs, os, path, child_process, net, tls, http2
+```
+
+### Deployment
+
+Deploy the `out/` directory to any static hosting service (Vercel static, AWS S3 + CloudFront, Nginx, Cloudflare Pages, etc.). Ensure:
+
+1. **SPA routing** — since there is no server, configure your CDN or reverse proxy to return `index.html` for all paths that do not match a static file.
+2. **Telegram Bot WebApp URL** — the bot's menu button URL must point to the hosted domain over HTTPS.
+3. **CORS** — the backend API must allow requests from the Telegram WebApp origin (typically `https://web.telegram.org`).
+
+### Lingui i18n (Optional)
+
+The project includes `@lingui/core` for internationalization. The SWC macro plugin is configured but currently commented out in `next.config.mjs`.
+
+```bash
+# Extract translatable strings from source
+pnpm extract
+
+# Compile message catalogs into runtime format
+pnpm compile
+```
+
+---
+
+## Development Notes
+
+### Running Outside Telegram
+
+Set the following in your `.env.local` to enable browser-based development without the Telegram WebApp context:
+
+```env
+NEXT_PUBLIC_ENV=DEV
+NEXT_PUBLIC_TG_INITDATA=<your-test-initdata-string>
+```
+
+A valid `initData` string can be obtained from Telegram's test environment via BotFather, or by logging `Telegram.WebApp.initData` from a real device session in a test bot.
+
+### Desktop Preview Mode
+
+When the viewport width exceeds 765 px, the layout renders a centered 480 px container with a yellow-to-gold gradient background. This is purely cosmetic — it mirrors what a desktop user browsing the Telegram web client would see, and is useful for design review without a mobile device.
+
+### Telegram Back Button
+
+The Telegram native back button is shown and hidden automatically based on the current pathname (see `src/sections/layout.tsx`). Pages reached via the bottom tab bar (home, star, event, quests, airdrop) hide the back button. All sub-pages (friends, leaderboard, ISO detail, box records, etc.) show it and wire the `backButtonClicked` event to `router.back()`.
+
+### Adding a New API Hook
+
+1. Create `src/hooks/api/useMyFeature.ts`
+2. Define the TypeScript response type interface
+3. Return `useSWR<ResponseType>(["/api/endpoint"])` for GET requests
+4. Use `useSWRMutation` for POST or write operations
+5. If shared global state is needed, add a co-located Zustand store in the same file
+
+### Adding a New Page
+
+1. Create `src/app/my-page/page.tsx` with the `"use client"` directive
+2. If the bottom nav should be **hidden** on that page, add the route to the `pathArr` array in `src/sections/footer/index.tsx`
+3. If the page should display the Telegram back button, add the route to the `pathname` check array in the `useEffect` inside `src/sections/layout.tsx`
+
+### Toast Notifications
+
+Use the `showError`, `showSuccess`, and `showWarning` helpers from `src/components/Popover/show.ts` to display user-facing feedback. These are global imperative calls that do not require a component to be mounted in the tree.
+
+```ts
+import { showError, showSuccess } from "@/components/Popover/show";
+
+showSuccess("Wallet connected successfully.");
+showError("Binding failed. Address already linked.");
+```
+
+---
+
+## License
+
+Private repository — all rights reserved. Not licensed for public use or redistribution.

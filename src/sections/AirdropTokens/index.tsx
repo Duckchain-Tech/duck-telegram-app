@@ -285,3 +285,121 @@ export function AirLinkDiaglo({
     </Dialog>
   );
 }
+export function AirText({
+  label,
+  value,
+}: {
+  label: React.ReactNode;
+  value: React.ReactNode;
+}) {
+  return (
+    <div className="flex justify-between items-center font-[EXO2] text-sm leading-[1.25rem]">
+      <div className="flex justify-start items-center gap-1">{label}</div>
+      {value ? (
+        <div className="font-bold flex justify-start items-center gap-1">
+          {value}
+        </div>
+      ) : (
+        <div className="h-5 w-10 rounded bg-white/10 animate-pulse" />
+      )}
+    </div>
+  );
+}
+export function AirAssetsList({
+  data,
+}: {
+  data: AirdropDetailType | undefined;
+}) {
+  const [unclaimedDetail, setUnclaimedDetail] = useState<boolean>(false);
+  const [claimedDetail, setClaimedDetail] = useState<boolean>(false);
+
+  return (
+    <div className="airAssets p-3 border-[#FFFFFF14] border rounded-lg flex flex-col gap-2">
+      <AirText
+        label={
+          <>
+            <span>Unclaimed</span>
+            <Icon
+              icon={ImgDown.src}
+              label=""
+              iconClass={twMerge("w-2.5", claimedDetail && "-rotate-180")}
+              className="text-white/60 flex-row-reverse text-xs cursor-pointer"
+              onClick={() => setClaimedDetail(!claimedDetail)}
+            />
+          </>
+        }
+        value={
+          data ? (
+            <Icon
+              icon={ImgDuck.src}
+              label={formatNumber(data?.unclaimed.total ?? 0)}
+              iconClass=""
+              className="text-[#FFDA00]"
+            />
+          ) : (
+            ""
+          )
+        }
+      />
+      {data && claimedDetail && (
+        <div className="py-2 px-3 bg-[#FFFFFF0A] rounded-lg">
+          <div className="flex flex-col gap-2">
+            <AirText
+              label={
+                <p className="font-medium leading-[1.375rem]">Claimable</p>
+              }
+              value={formatNumber(data?.unclaimed.claimable ?? 0)}
+            />
+            <AirText
+              label={
+                <p className="font-medium leading-[1.375rem]">
+                  Available at Public Mainnet
+                </p>
+              }
+              value={formatNumber(data?.unclaimed.available_at_public ?? 0)}
+            />
+          </div>
+        </div>
+      )}
+      <AirText
+        label={
+          <>
+            <span>Claimed</span>
+            <Icon
+              icon={ImgDown.src}
+              label=""
+              iconClass={twMerge("w-2.5", unclaimedDetail && "-rotate-180")}
+              className="text-white/60 flex-row-reverse text-xs cursor-pointer"
+              onClick={() => setUnclaimedDetail(!unclaimedDetail)}
+            />
+          </>
+        }
+        value={
+          data ? (
+            <Icon
+              icon={ImgDuck.src}
+              label={formatNumber(data?.claimed.total ?? 0)}
+              iconClass=""
+              className="text-[#FFDA00]"
+            />
+          ) : (
+            ""
+          )
+        }
+      />
+      {data && data?.claimed?.claimed_list?.length > 0 && unclaimedDetail && (
+        <div className="py-2 px-3 bg-[#FFFFFF0A] rounded-lg">
+          {data?.claimed.claimed_list.map((item, index) => {
+            return (
+              <AirText
+                key={index}
+                label={item.claimName ?? ""}
+                value={formatNumber(item.claimTotal ?? 0)}
+              />
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

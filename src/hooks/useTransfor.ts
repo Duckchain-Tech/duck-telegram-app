@@ -37,3 +37,43 @@
 //       if (res) {
 //         // web3.eth
 //         //   .sendSignedTransaction(res.result)
+//         //   .on("transactionHash", (hash) => {
+//         //     console.log("Transaction hash:", hash);
+//         //   })
+//         //   .on("receipt", async (receipt) => {
+//         //     console.log("Transaction receipt:", receipt);
+//         //     showSucc("Transaction submitted");
+//         //     await getBalance(address);
+//         //   })
+//         //   .on("error", (error) => {
+//         //     showError("Transaction failed");
+//         //     console.error("Error:", error);
+//         //   });
+//       }
+//     } catch (error) {
+//       showError("Transaction error");
+//       console.log(error);
+//     }
+//   };
+//   const sendOkx = async (amount: number) => {
+//     if (!universalUi) return;
+
+//     const amountHax = web3.utils.toWei(amount, "mwei");
+//     const data = {
+//       method: "eth_sendTransaction",
+//       params: [
+//         {
+//           from: address,
+//           to: testStarAddress,
+//           value: "0x0",
+//           data: starTransferEncode(amountHax),
+//         },
+//       ],
+//     };
+
+//     var sendTransactionResult = await universalUi.request(data, "eip155:5545");
+//     console.log(sendTransactionResult);
+//     await getBalance(address);
+//   };
+//   return { sendtran, sendOkx };
+// }

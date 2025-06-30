@@ -340,3 +340,167 @@ function TsakSkeleton(props: { className?: string }) {
     </div>
   );
 }
+export function Sketeton({ className }: { className?: string }) {
+  return (
+    <div
+      className={twMerge(
+        "bg-black px-0 z-20  flex-grow pb-24 overflow-hidden rounded-tl-2xl rounded-tr-2xl",
+        className
+      )}
+    >
+      <div className="flex flex-col gap-2">
+        {Array.from({ length: 4 }, (_, i) => (
+          <TsakSkeleton key={i} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TaskTap({
+  tab,
+  onClick,
+}: {
+  tab: string;
+  onClick: (name: string) => void;
+}) {
+  const taskTapList = {
+    socialMedia: ["Task"],
+    Daily: ["Daily", "Social", "Academy"],
+    // Daily: ["AIQ", "Daily", "Social", "Academy"],
+  };
+  return (
+    <div className="text-white flex  justify-around items-center mb-4 w-full">
+      {taskTapList["Daily"].map((item, index) => {
+        return (
+          <div
+            key={index}
+            className={twMerge(
+              "py-1.5 relative  font-bold font-[EXO2] cursor-pointer",
+              tab === item &&
+                "border-b-[2px] font-extrabold  border-[#FFDA00] text-[#FFDA00]"
+            )}
+            onClick={() => {
+              onClick(item);
+            }}
+          >
+            {item === "AIQ" && (
+              <Image
+                src={ImgTabIcon}
+                alt=""
+                className="absolute  top-0 -right-3 w-4 animate-event_scalc"
+              />
+            )}
+            {(item === "Social" || item === "Academy") && (
+              <div className="w-2 h-2 rounded-full bg-[#FC2602] absolute top-1.5 -right-2" />
+            )}
+
+            {item}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const TASK_JOB_ID = "social_media";
+const TASK_JOB_ID_daily = "daily";
+const TASK_JOB_ID_partner = "partner";
+const TASK_JOB_ID_QAI = "qai";
+
+export default function Task() {
+  const [tab, setTab] = useState<string>("Daily");
+  const { data: taskList } = useTaskList();
+  const { data: taskinfo } = useTaskInfo();
+
+  const router = useRouter();
+
+  const { data: qaiTaskList } = useQAITaskList();
+  const { data: qaiTaskInfo } = useQAITaskInfo();
+
+  return (
+    <div className="bg-black p-4 pt-2.5 z-20  flex-grow pb-28 overflow-hidden  ">
+      <TaskTap tab={tab} onClick={(name: string) => setTab(name)} />
+
+      {tab === "Daily" &&
+        (!taskinfo?.daily || !taskList?.daily ? (
+          <Sketeton />
+        ) : (
+          <>
+            {/* <AdsGram
+              label="Watch AdsGram"
+              integral={"400"}
+              ico={ImgSuccess}
+              taskId={"2"}
+              className="mb-2"
+            /> */}
+            <DailyTask
+              jobId={TASK_JOB_ID_daily}
+              data={taskList.daily}
+              progress={taskinfo?.daily}
+              twitterDaily={taskinfo?.twitterDaily ?? 0}
+              questType="Daily"
+            />
+          </>
+        ))}
+      {tab === "Social" &&
+        (!taskinfo?.oneTime || !taskList?.oneTime ? (
+          <Sketeton />
+        ) : (
+          <DailyTask
+            jobId={TASK_JOB_ID_daily}
+            data={taskList.oneTime}
+            progress={taskinfo?.oneTime}
+            questType="Social"
+          />
+        ))}
+      {tab === "Academy" &&
+        (!taskList?.partner || !taskinfo?.partner ? (
+          <Sketeton />
+        ) : (
+          <DailyTask
+            jobId={TASK_JOB_ID_partner}
+            data={taskList.partner}
+            progress={taskinfo?.partner}
+            questType="Academy"
+          />
+        ))}
+      {tab === "AIQ" &&
+        (!qaiTaskList?.qaiOneTime || !qaiTaskInfo?.qaiOneTimeTaskIds ? (
+          <Sketeton />
+        ) : (
+          <>
+            <div
+              className="flex cursor-pointer justify-between items-center bg-[#FFDA0033] border border-[#FFDA00B2] rounded-lg gap-3.5 mb-3.5 px-2"
+              onClick={() => router.push("/quack-ai")}
+            >
+              <Image src={ImgQuackAi} alt="" className="pt-0.5 pb-2 w-14 " />
+              <div className="flex justify-between items-center flex-grow">
+                <div className="text-white text-base leading-tight">
+                  <p className="font-bold">Register Your Address</p>
+                  <p className="text-xs leading-normal opacity-60">
+                    Deadline: Aug 27, 12:00 PM UTC
+                  </p>
+                </div>
+                <Image src={ImgPoint} alt="" />
+              </div>
+            </div>
+            {/* <DailyTask
+              jobId={TASK_JOB_ID_QAI}
+              data={qaiTaskList?.qaiMulTime}
+              twitterDaily={qaiTaskInfo?.qaiMulFinishedNum ?? 0}
+              progress={[]}
+              questType="AIQ"
+              className="mb-2"
+            /> */}
+            <DailyTask
+              jobId={TASK_JOB_ID_QAI}
+              data={qaiTaskList?.qaiOneTime}
+              progress={qaiTaskInfo?.qaiOneTimeTaskIds}
+              questType="AIQ"
+            />
+          </>
+        ))}
+    </div>
+  );
+}

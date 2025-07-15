@@ -19,7 +19,7 @@ export function formatFixed(num: number) {
 export function formatNumberStr(number: number) {
   if (number <= 0) return 0;
   if (number >= 1000000) {
-    return (number / 1000000).toFixed(2) + "M";
+    return (number / 1000000).toFixed(1) + "M";
   } else if (number >= 1000) {
     return (number / 1000).toFixed(2) + "K";
   } else {

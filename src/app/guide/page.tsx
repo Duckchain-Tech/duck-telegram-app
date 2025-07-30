@@ -96,3 +96,52 @@ function GuideProGress() {
     }
     if (info && !info?.duckName) {
       bindName();
+    }
+  }, [info, currentWidth]);
+  return (
+    <div
+      className={twMerge(
+        "fixed bottom-3 left-4 right-4",
+        clientWidth && clientWidth > 765 && "max-w-[440px] mx-auto"
+      )}
+    >
+      <div className="flex flex-col gap-3">
+        <div className="flex justify-between items-center text-white">
+          <Token
+            icon={proGress_list[current].ico}
+            name={proGress_list[current].name}
+            className="text-sm leading-tight"
+            iconClass="w-4"
+          />
+          <span className="font-bold font-[EXO2Itaic] text-lg">{width}%</span>
+        </div>
+        <div className={twMerge("w-full h-1.5 bg-[#0D0C00] rounded-[1.25rem]")}>
+          <div
+            className="h-full rounded-[1.25rem] duration-1000 bg-gradient-to-r from-[#FBFF00] to-[#FF7002]"
+            style={{ width: `${width}%` }}
+          />
+        </div>
+      </div>
+
+      <Button
+        className="w-full text-[#0D0C00] font-bold rounded-2xl  h-14 mt-12"
+        colors="secondary"
+        disabled
+      >
+        <span className="animate-pulse">Creating Your ID Card...</span>
+      </Button>
+    </div>
+  );
+}
+
+export default function Guide() {
+  return (
+    <div className="h-screen overflow-hidden relative bg-[#0D0C00] font-[EXO2] ">
+      <Image src={ImgGuide_detail_bg} alt="" className="h-screen" />
+      <div className="h-screen absolute z-20 top-0 left-4 right-4">
+        <GuideText />
+        <GuideProGress />
+      </div>
+    </div>
+  );
+}

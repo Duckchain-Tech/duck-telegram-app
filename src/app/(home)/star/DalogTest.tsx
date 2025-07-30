@@ -47,3 +47,52 @@ export default function DialogTest({
           className="w-full absolute -top-4 left-0"
         />
         <div className="-mt-6 flex font-[EXO2] flex-col items-center">
+          <h2 className="text-center  text-xl font-bold mb-6">
+            Claim DuckChain Stars
+          </h2>
+          <Icon
+            icon={ImgStar.src}
+            label={confirmNum}
+            iconClass="w-7"
+            className="mb-6 text-[#FFDA00] font-bold text-[1.75rem] leading-[2rem]"
+          />
+          <div className="text-sm text-white/60 event_item px-4 py-3">
+            <p className="mb-3">
+              Are you sure you want to claim DuckChain Stars to{" "}
+              <span className="text-white">the address</span>
+              <br />
+              <span className="break-all text-[#FFDA00]">
+                {
+                  // address
+                  ""
+                }
+              </span>{" "}
+              ?
+            </p>
+            <p>
+              Please double-check{" "}
+              <span className="text-white">the amount and wallet address</span>{" "}
+              before confirming.
+            </p>
+          </div>
+          <div className="text-sm text-white/60 text-start w-full mt-4 mb-6 pl-4">
+            Amount incorrect?{" "}
+            <span
+              className="underline border-white/60 cursor-pointer"
+              onClick={() => openLink("https://forms.gle/fdGgb315CEodxz1P8")}
+            >
+              Fill out this form.
+            </span>
+          </div>
+          <Button
+            className="w-full text-black rounded-2xl mb-6 h-12"
+            colors="secondary"
+            // onClick={() => collectStar()}
+          >
+            Confirm
+          </Button>
+        </div>
+      </div>
+    </Dialog>
+  );
+}

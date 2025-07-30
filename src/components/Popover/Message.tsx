@@ -98,3 +98,50 @@ export function Message(props: MessageType) {
     </div>
   );
 }
+
+export function showTips(tips?: React.ReactNode, delay?: number) {
+  return show(<Message className="" status="tip" open tips={tips} />, delay);
+}
+
+export function showSucc(
+  tips?: React.ReactNode,
+  delay?: number,
+  icoType?: "egg" | "duck" | "star" | "AIQ" | null
+) {
+  return show(
+    <Message
+      open
+      status="succ"
+      className="bg-[#009726] text-white"
+      tips={tips}
+      icoType={icoType}
+    />,
+    delay
+  );
+}
+
+export function showWarn(tips?: React.ReactNode, delay?: number) {
+  return show(
+    <Message
+      open
+      status="warn"
+      className="bg-[#FFDA00] text-black"
+      tips={tips}
+    />,
+    delay
+  );
+}
+
+export function showError(tips?: React.ReactNode, delay?: number) {
+  return show(
+    <Message
+      open
+      status="error"
+      className="bg-[#EC5A5A] text-white"
+      tips={tips}
+    />,
+    delay
+  );
+}
+
+export default Message;

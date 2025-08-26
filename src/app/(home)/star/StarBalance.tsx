@@ -78,3 +78,75 @@ function StarBalance({
   const { data } = useTransportTotal();
   const { starBalance } = useMintData();
 
+  return (
+    <div className="mt-2 bg-[#181818] rounded-lg py-4 px-3">
+      <div className="flex justify-between items-center mb-6">
+        <div className="flex justify-start gap-1 items-center font-[EXO2] text-sm font-bold">
+          <span>Balance</span>
+          <Icon
+            icon={ImgTestStar.src}
+            label={
+              <p className="flex justify-start items-center gap-1">
+                {formatFixed(starBalance)}
+                {data ? (
+                  <span className="text-[0.625rem] font-normal text-white">
+                    ({data} depositing...)
+                  </span>
+                ) : (
+                  ""
+                )}
+              </p>
+            }
+            className="bg-white/20 rounded-full px-2 py-0.5  text-[#FFDA00]"
+            iconClass="w-[0.875rem]"
+          />
+        </div>
+        <div
+          className="flex justify-end items-center gap-1  cursor-pointer select-none "
+          onClick={() => router.push("/star-records")}
+        >
+          <Icon
+            icon={ImgRecords.src}
+            label="Record"
+            className="font-[EXO2] font-bold text-sm leading-tight"
+            iconClass="w-[0.875rem]"
+          />
+          <Image src={ImgPoint} alt="" className="w-3" />
+        </div>
+      </div>
+      <div className="flex justify-between items-center">
+        {startList?.map((item, index) => (
+          <StarItem
+            key={item}
+            value={item}
+            isSlect={setlectNum === index}
+            onClick={() => setSetlectNum(index)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+export default function StarList({
+  setlectNum,
+  setSetlectNum,
+  startList,
+}: {
+  setlectNum: number;
+  startList: number[];
+  setSetlectNum: (num: number) => void;
+}) {
+  const [showDescribe, setShowDescribe] = useState<boolean>(false);
+
+  return (
+    <div className="bg-[#FFFFFF1F] p-3 rounded-2xl font-[EXO2]">
+      <StarTitle onClick={() => setShowDescribe(true)} />
+      <StarBalance
+        setlectNum={setlectNum}
+        setSetlectNum={(num: number) => setSetlectNum(num)}
+        startList={startList}
+      />
+      <Describe show={showDescribe} onClose={() => setShowDescribe(false)} />
+    </div>
+  );
+}

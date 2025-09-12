@@ -18,3 +18,18 @@ export default function useDevice() {
   const { clientWidth, isMobileDevice, setClientWidth, setIsMobileDevice } =
     useDeviceStore();
 
+  useEffect(() => {
+    function handleResize() {
+      setClientWidth(window.innerWidth);
+      setIsMobileDevice(window.matchMedia("(max-width: 768px)").matches);
+    }
+
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  return { clientWidth, isMobile: isMobileDevice };
+}

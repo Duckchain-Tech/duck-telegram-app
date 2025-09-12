@@ -113,3 +113,127 @@ export interface WorldMedialType {
   href: string;
   icon: string;
 }
+export function useEventInfo() {
+  const { setRemainingMints, setCurrentlyInvited, setSpinNum } = useMintData();
+  const res = useSWR<EventInfoType>(["/transport/info"]);
+  const { data } = res;
+  useEffect(() => {
+    if (data) {
+      setCurrentlyInvited(data?.nft?.currentlyInvited ?? 0);
+      setRemainingMints(data?.nft?.remainingMints ?? 0);
+      setSpinNum(data?.drawInfo?.spinChance ?? 0);
+    }
+  }, [data]);
+  return res;
+}
+export function useOwnerNft() {
+  const { setTotalNft } = useMintData();
+  const res = useSWR<NftType[]>(["/nft/user/own"]);
+  const { data } = res;
+  useEffect(() => {
+    let amout = 0;
+    if (data && data?.length) {
+      data.map((item) => {
+        amout += item.amount;
+      });
+    }
+    setTotalNft(amout);
+  }, [data]);
+  return res;
+}
+export function useBalance() {
+  const { setStarBalance, setTonBalance } = useMintData();
+
+  const web3 = new Web3("https://rpc.duckchain.io");
+
+  const getBalance = async (smartAddress: string) => {
+    if (!smartAddress) return;
+    try {
+      const starContract = new web3.eth.Contract(abi, testStarAddress);
+      const res1: any = await starContract.methods
+        .balanceOf(smartAddress)
+        .call();
+      const res2 = await web3.eth.getBalance(smartAddress);
+      setStarBalance(Number(web3.utils.fromWei(res1, "mwei")));
+      setTonBalance(Number(web3.utils.fromWei(res2, "ether")));
+    } catch (error) {
+      console.error("Error fetching balance:", error);
+    }
+  };
+  return { getBalance };
+}
+export function usePrice() {
+  return useSWRMutation<boolean, any, string, {}>(
+    "/total/price",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+}
+
+export function useLocked() {
+  return useSWRMutation<boolean, any, string, {}>(
+    "/nft/user/nft/freeze",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+}
+export function useAirList() {
+  return useSWR<AirType[]>(["/nft/airdrop/records"]);
+}
+export function useCollectAir() {
+  return useSWRMutation<boolean, any, string, { id: number }>(
+    "/nft/airdrop/confirm",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+}
+export function useWorldList() {
+  return useSWR<WorldListType>(["/partner/list"]);
+}
+export interface EarnListType {
+  balance: string;
+  color: string;
+  icon: string;
+  id: number;
+  name: string;
+  projectName: string;
+  unit: string;
+}
+export function useEarnList() {
+  return useSWR<EarnListType[]>(["/draw/info"]);
+}
+interface DrawType {
+  result: boolean;
+  prizes: DrawItemType[];
+}
+interface DrawItemType {
+  assetId: number;
+  name: string;
+  icon: string;
+  amount: number;
+  type: string;
+  unit: string;
+}
+export function useDraw() {
+  const { setDrawList } = useMintData();
+  const { mutate: updataEventInfo } = useEventInfo();
+  const { mutate: updataEarnList } = useEarnList();
+  const { mutate: updataInfo } = useInfo();
+  const { mutate: updataExperience } = useExperienceInfo();
+  const res: any = useSWRMutation<boolean, any, string, { size: number }>(
+    "/draw/do",
+    async (url, options) => await request<boolean>(url, { body: options.arg })
+  );
+  const { data } = res;
+  useEffect(() => {
+    if (data && data?.prizes?.length > 0) {
+      const drawList_new: DrawItemType[] = [];
+      data.prizes.map((item: DrawItemType) => {
+        drawList_new.push(item);
+      });
+      setDrawList(drawList_new);
+      updataEventInfo();
+      updataEarnList();
+      updataInfo();
+      updataExperience();
+    }
+  }, [data]);
+  return res;
+}

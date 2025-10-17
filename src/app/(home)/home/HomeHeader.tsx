@@ -88,3 +88,49 @@ export default function HomeHeader({
                   onClick={() => router.push("/card")}
                 />
                 <Image src={ImgPointId} alt="" className="w-3 select-none" />
+              </div>
+            </div>
+          </div>
+          <div className="flex justify-start gap-1 items-center">
+            {card ? (
+              <>
+                <div className="flex justify-start  flex-wrap  items-end gap-1.5">
+                  <Icon
+                    label={formatNumberStr(info?.eggs ?? 0)}
+                    icon={ImgEgg.src}
+                    className="text-[0.625rem] bg-[#FF7800] gap-0.5 font-bold rounded-2xl px-1.5  py-0.5 leading-[1rem]"
+                    iconClass="w-4 h-4 select-none"
+                  />
+                  <Icon
+                    label={formatNumberStr(decibel ?? 0)}
+                    icon={ImgDuck.src}
+                    className="font-bold text-[0.625rem] bg-[#FFDA00] rounded-2xl px-1.5  py-0.5 leading-[0.5rem]"
+                    iconClass="w-4 h-4 select-none"
+                  />
+                  {/* <AIQ /> */}
+                  <TipInfo
+                    lever={lever.level}
+                    leverBg={lever.tipInfoIco}
+                    tipColor={lever.tipColor}
+                  />
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="w-16 h-5 rounded-full bg-black/40 animate-pulse" />
+                <div className="w-16 h-5 rounded-full bg-black/40 animate-pulse" />
+                <div className="w-16 h-5 rounded-full bg-black/40 animate-pulse" />
+                <div
+                  className={twMerge(
+                    "w-16 h-5 rounded-full bg-black/40 animate-pulse",
+                    !isHome && "hidden"
+                  )}
+                />
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

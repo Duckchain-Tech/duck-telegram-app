@@ -500,3 +500,245 @@ function CheckDialog({
               </Button>
             </div>
 
+            <Button
+              className="w-full text-white rounded-2xl bg-[#FFFFFF29]"
+              colors="secondary"
+              onClick={onClose}
+            >
+              Close
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="w-full flex flex-col -mt-2 items-center">
+          <h2 className="font-bold mb-2 text-xl">Succussfully Claimed!</h2>
+          <Image src={ImgCexSuccess} alt="" className="w-[15rem]" />
+          <div className="font-bold text-center text-sm mb-6">
+            Your On-Chain Claim request has been
+            <br />
+            submitted.{" "}
+            <span className="text-[#FFDA00]">{collectNum} $DUCK</span> tokens
+            will
+            <br />
+            be sent to your wallet shortly.
+          </div>
+          <Button
+            className="w-full text-black  rounded-2xl mb-4"
+            colors="secondary"
+            onClick={onClose}
+          >
+            Close
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+function EditInput({
+  type,
+  label,
+  value,
+  isLink,
+  errorText,
+  onChange,
+  inputClassName,
+}: {
+  type?: string;
+  label: string;
+  value: string;
+  errorText: string | null;
+  isLink: boolean;
+  onChange: (e: any) => void;
+  inputClassName: string;
+}) {
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="text-sm leading-tight flex justify-between items-center">
+        <div>{label}</div>
+        {errorText && (
+          <Icon
+            icon={ImgError.src}
+            label={errorText}
+            iconClass="w-[0.875rem]"
+            className="text-xs text-[#EC5A5A] leading-tight"
+          />
+        )}
+      </div>
+      <div
+        className={twMerge(
+          "flex justify-between items-center px-4 rounded-xl h-10 bg-[#2A2A2A] hover:border",
+          inputClassName
+        )}
+      >
+        <input
+          type={type ? type : "text"}
+          className="outline-none bg-transparent font-bold  text-sm w-[80%]"
+          value={value}
+          onChange={(e: any) => onChange(e.target.value)}
+        />
+        {!isLink && (
+          <Image src={ImgEdit} alt="" className="w-[1.125rem] cursor-pointer" />
+        )}
+      </div>
+    </div>
+  );
+}
+export function EditTip({ label }: { label: React.ReactNode }) {
+  return (
+    <Icon
+      icon={ImgTip.src}
+      label={label}
+      className="text-xs leading-tight text-white/60 items-start"
+      iconClass="w-[1.125rem]"
+    />
+  );
+}
+function EditDialog({ onClose }: { onClose: () => void }) {
+  const {
+    withdrawalList,
+    withdrawalType,
+    setWithdrawalList,
+    setShowWithdrawal,
+    setIsEdit,
+    errorList,
+    setErrorList,
+  } = useAirdrop();
+  const Address = TonWeb.utils.Address;
+  const [depositAddress, setDepositAddress] = useState<string>("");
+  const [uid, setUid] = useState<string>("");
+  const [isLink, setIsLink] = useState<boolean>(true);
+
+  const { trigger: bindExchange } = useBindExchange();
+  const { trigger: updataExchange } = useUpdataExchange();
+
+  const selectCex = withdrawalType === "okx" ? "okx" : "bybit";
+
+  const save = async () => {
+    if (!Number(uid)) {
+      return setErrorList({ ...errorList, uidError: "Invalid UID Input" });
+    }
+    if (!Address.isValid(depositAddress)) {
+      return setErrorList({ ...errorList, addressError: "Invalid Address" });
+    }
+    let newCex = withdrawalList[selectCex];
+    if (!newCex.id) {
+      const res = await bindExchange({
+        wallet: depositAddress,
+        type: newCex.typeId,
+        exchangeUniId: uid,
+      });
+      if (!res) {
+        return;
+      } else {
+        showSucc("ID Binding Successful!");
+        newCex.address = depositAddress;
+        newCex.id = uid;
+        setWithdrawalList({ [selectCex]: newCex, ...withdrawalList });
+        setIsEdit(false);
+        setShowWithdrawal(true);
+      }
+    } else {
+      const res = await updataExchange({
+        wallet: depositAddress,
+        type: newCex.typeId,
+        exchangeUniId: uid,
+      });
+      if (!res) {
+        return;
+      } else {
+        showSucc("Save Successful");
+        newCex.address = depositAddress;
+        newCex.id = uid;
+        setWithdrawalList({ [selectCex]: newCex, ...withdrawalList });
+        onClose();
+      }
+    }
+  };
+
+  // useEffect(() => {
+  //   if (
+  //     selectCex &&
+  //     withdrawalList[selectCex]?.id &&
+  //     withdrawalList[selectCex]?.address
+  //   ) {
+  //     setIsLink(false);
+  //     setDepositAddress(withdrawalList[selectCex]?.address);
+  //     setUid(withdrawalList[selectCex]?.id);
+  //   }
+  // }, [selectCex]);
+
+  return (
+    <div className="flex flex-col items-center -mt-3 w-full">
+      <div className="flex justify-center items-center gap-1">
+        <Image src={withdrawalList[selectCex].logo} alt="" className="w-10" />
+        <h2 className="font-bold text-xl">
+          Edit Your {withdrawalList[selectCex].name} UID
+        </h2>
+      </div>
+
+      <div className="flex flex-col gap-4 mt-6 mb-3 w-full">
+        <EditInput
+          type="number"
+          value={uid}
+          label={withdrawalList[selectCex].name + " UID"}
+          onChange={(e: any) => {
+            setErrorList({ ...errorList, uidError: "" });
+            setUid(e);
+          }}
+          isLink={isLink}
+          errorText={errorList["uidError"]}
+          inputClassName={errorList["uidError"] && "border border-[#EC5A5A]"}
+        />
+        <EditInput
+          value={depositAddress}
+          label="Deposit Address(TON Network)"
+          onChange={(e: any) => {
+            setErrorList({ ...errorList, addressError: "" });
+            setDepositAddress(e);
+          }}
+          isLink={isLink}
+          errorText={errorList["addressError"]}
+          inputClassName={
+            errorList["addressError"] && "border border-[#EC5A5A]"
+          }
+        />
+      </div>
+      <div className="flex flex-col gap-3 mb-8 w-full">
+        <EditTip
+          label={
+            <p className="text-wrap">
+              Copy the deposit address from the{" "}
+              <span className="text-[#FFDA00]">OKX exchange</span>, Not the Web3
+              wallet!
+            </p>
+          }
+        />
+        <EditTip
+          label={
+            <p className="text-wrap">
+              Make sure the deposit network is{" "}
+              <span className="text-[#FFDA00]">TON</span>
+            </p>
+          }
+        />
+      </div>
+      <div className="flex flex-col gap-4 w-full mb-32">
+        <Button
+          className="w-full text-black  rounded-2xl"
+          colors="secondary"
+          disabled={!depositAddress || !uid}
+          onClick={() => save()}
+        >
+          {withdrawalList[selectCex].id ? "Save" : "Continue"}
+        </Button>
+        <Button
+          className="w-full text-white rounded-2xl bg-[#FFFFFF29]"
+          colors="secondary"
+          onClick={onClose}
+        >
+          Close
+        </Button>
+      </div>
+    </div>
+  );
+}

@@ -199,3 +199,215 @@ function EventSpin() {
   const [selectSpinNum, setSelectSpinNum] = useState<number>(1);
   const [show, setShow] = useState<boolean>(false);
 
+  return (
+    <div className={twMerge(EventItemStyle(), " mb-4")}>
+      <div className="flex justify-between  items-center">
+        <Token
+          icon={ImgSpin.src}
+          name="Spin to Earn"
+          className="font-base leading-tight"
+          iconClass="w-10"
+        />
+        <NormalLabel
+          label="Spin Chance"
+          className="leading-[0.75rem]"
+          value={spinNum ?? 0}
+        />
+      </div>
+      <NormalText
+        label={
+          <>
+            Spins reward you with{" "}
+            <span className="text-[#FFDA00]">
+              Eggs, USDT, TON, and exclusive partner rewards
+            </span>{" "}
+            on DuckChain!
+          </>
+        }
+        className="text-white/80 my-2 text-xs leading-tight font-[EXO2] tracking-wider"
+      />
+      <span
+        className="text-xs leading-tight font-bold border-b cursor-pointer"
+        onClick={() => router.push("/event/world")}
+      >
+        🎁 Reward list
+      </span>
+      <EventItem content="Choose Spin Count" className="mt-4 text-white/60">
+        <div className="flex justify-between items-center gap-2 mt-3">
+          {spinList.map((item, index) => {
+            return (
+              <Button
+                key={index}
+                className={twMerge(
+                  buttonStyle(),
+                  spinNum >= item &&
+                    "bg-[#FFDA00] p-0 w-[5.375rem] text-[#0D0C00]"
+                )}
+                disabled={item > spinNum}
+                onClick={() => {
+                  setShow(true);
+                  if (index === 2) {
+                    setSelectSpinNum(spinNum);
+                  } else {
+                    setSelectSpinNum(item);
+                  }
+                }}
+              >
+                {index === 2 ? (
+                  "Max"
+                ) : (
+                  <>
+                    {item} <span className="text-xs">Time</span>
+                  </>
+                )}
+              </Button>
+            );
+          })}
+        </div>
+      </EventItem>
+      <SpinTotalDialog
+        open={show}
+        amount={selectSpinNum}
+        onClose={() => setShow(false)}
+      />
+    </div>
+  );
+}
+function EventExchange({ updataEvent }: { updataEvent: () => void }) {
+  const { data: code } = useInviteCode();
+
+  return (
+    <div className={twMerge(EventItemStyle())}>
+      <Token
+        icon={ImgExchange.src}
+        name="Earn More Spin and Rewards"
+        className="font-base leading-tight mb-4"
+        iconClass="w-10"
+      />
+      <EventItem
+        ico={ImgEchange_svg}
+        label="Exchange Spins"
+        content={
+          <>
+            Exchange 10 <span className="text-[#FFDA00]">DuckChain Stars</span>{" "}
+            for 1 spin.Enter the number of spins you want in the box below.
+          </>
+        }
+        className="mb-2 "
+        contentClass="text-white/60"
+      >
+        <ExchangeDetail updataEvent={updataEvent} />
+      </EventItem>
+      <EventItem
+        ico={ImgInvite_svg}
+        label="Invite Friends"
+        content="Earn 1 free spin for every 100 Star your invited friends deposit."
+        contentClass="text-white/60"
+      >
+        <div>
+          <NormalLabel
+            label="Friends’ Star deposit amount: "
+            value={code?.friend_recharge_total ?? 0}
+            className="mt-1.5 mb-1"
+          />
+          <div className="flex justify-between items-center">
+            <NormalLabel
+              label="Spins earned by inviting: "
+              value={Math.floor(Number(code?.friend_recharge_total ?? 0) / 100)}
+              className=""
+            />
+          </div>
+          <div className="flex justify-between items-center mt-3 w-full gap-2">
+            <Button
+              className={twMerge(
+                "w-[11.5rem] h-8 rounded-lg btn_shadow text-xs font-[EXO2]  bg-[#FFDA00] text-[#0D0C00] p-0",
+                !code && "bg-[#999]"
+              )}
+              onClick={() => shareOnTelegram(code?.inviteCode)}
+              disabled={!code}
+            >
+              🎁 Invite Friends
+            </Button>
+            <Clipboard text={botUrl(code?.inviteCode)}>
+              <Button
+                className={twMerge(
+                  "w-[6.875rem]  h-8 rounded-lg btn_shadow text-xs font-[EXO2]  bg-white text-[#0D0C00] p-0",
+                  !code && "bg-[#999]"
+                )}
+                disabled={!code}
+              >
+                <div className="flex justify-center items-center gap-1 text-xs">
+                  <Image src={ImgCopy} alt="" className="w-[0.875rem]" /> Copy
+                </div>
+              </Button>
+            </Clipboard>
+          </div>
+        </div>
+      </EventItem>
+    </div>
+  );
+}
+function EventDeposite() {
+  const router = useRouter();
+  return (
+    <div className={twMerge(EventItemStyle())}>
+      <Token
+        icon={ImgStar.src}
+        name="Deposit Stars"
+        className="font-base leading-tight"
+        iconClass="w-10"
+      />
+      <div>
+        <EventItem
+          content={
+            <>
+              Your <span className="text-[#FFDA00]">first Star deposit</span>{" "}
+              will grant you one free spin.
+            </>
+          }
+          className="mt-3 text-white/60 flex gap-3 justify-between items-center"
+        >
+          <Button
+            className="w-[5.5rem] h-8 bg-[#FFDA00] rounded-[0.375rem] flex justify-center items-center text-black"
+            onClick={() => router.push("/star")}
+          >
+            Deposit
+          </Button>
+        </EventItem>
+      </div>
+    </div>
+  );
+}
+function EventExplorer() {
+  return (
+    <div className="py-2.5 px-3 bordder border-white/10 bg-white/10 flex justify-between items-center rounded-lg">
+      <Icon
+        icon={ImgGo.src}
+        label="View more mainnet info on"
+        className="flex-row-reverse font-semibold text-xs leading-tight  select-none"
+        iconClass="w-2.5 h-2.5"
+      />
+      <span
+        className="text-[#FFDA00] border-b border-[#FFDA00] text-xs leading-tight cursor-pointer"
+        onClick={() => openLink("https://www.okx.com/web3/explorer/duckchain")}
+      >
+        OKX Explorer
+      </span>
+    </div>
+  );
+}
+
+export default function EventMain({
+  updataEvent,
+}: {
+  updataEvent: () => void;
+}) {
+  return (
+    <div className="px-6 mt-3">
+      <EventDeposite />
+      <EventSpin />
+      <EventExchange updataEvent={updataEvent} />
+      <EventExplorer />
+    </div>
+  );
+}

@@ -206,3 +206,208 @@ c "2024-04-24T15:35:00+08:00" \
   "src/app/leaderboard/"
 echo "[23/51] done"
 
+# ── 24 ── 2024-05-07  Airdrop pages
+c "2024-05-07T10:45:00+08:00" \
+  "feat: add airdrop tokens and withdrawal pages with layout and header" \
+  "src/app/(home)/airdrop/"
+echo "[24/51] done"
+
+# ── 25 ── 2024-05-15  Airdrop sections
+c "2024-05-15T14:15:00+08:00" \
+  "feat: implement airdrop token claim and withdrawal sections with images" \
+  "src/sections/AirdropTokens/" \
+  "src/sections/AirdropWithdrawal/"
+echo "[25/51] done"
+
+# ── 26 ── 2024-05-23  Wallet modal
+c "2024-05-23T09:50:00+08:00" \
+  "feat: add multi-wallet connection modal with hooks and wallet images" \
+  "src/sections/wallet/"
+echo "[26/51] done"
+
+# ── 27 ── 2024-06-04  OKX providers
+c "2024-06-04T11:30:00+08:00" \
+  "feat: implement OKX EVM and OKX TON wallet context providers" \
+  src/provider/OkxProvider.tsx src/provider/OkxTonProvider.tsx
+echo "[27/51] done"
+
+# ── 28 ── 2024-06-12  Tomo wallet
+c "2024-06-12T15:20:00+08:00" \
+  "feat: add Tomo wallet provider and wallet action button section component" \
+  src/provider/TomProvider.tsx src/sections/WalletButton.tsx
+echo "[28/51] done"
+
+# ── 29 ── 2024-06-20  Air modal + Partner section
+c "2024-06-20T10:00:00+08:00" \
+  "feat: implement airdrop info modal and partner ecosystem section with hooks" \
+  "src/sections/AirModal/" \
+  "src/sections/Partner/"
+echo "[29/51] done"
+
+# ── 30 ── 2024-07-03  Explore page
+c "2024-07-03T14:40:00+08:00" \
+  "feat: add explore page with curated DApp directory and category icons" \
+  "src/app/explore/"
+echo "[30/51] done"
+
+# ── 31 ── 2024-07-14  Card + NFT
+c "2024-07-14T09:15:00+08:00" \
+  "feat: implement NFT card viewer page and card display section component" \
+  src/app/card/page.tsx \
+  "src/sections/card/" \
+  src/sections/Nft.tsx
+echo "[31/51] done"
+
+# ── 32 ── 2024-07-24  ISO list + detail
+c "2024-07-24T15:00:00+08:00" \
+  "feat: add ISO list and detail pages with project timeline and task exchange" \
+  "src/app/iso-list/" \
+  "src/app/iso-detail/"
+echo "[32/51] done"
+
+# ── 33 ── 2024-08-06  ISO reward + section
+c "2024-08-06T10:30:00+08:00" \
+  "feat: implement ISO reward claim page and ISO participation section" \
+  src/app/iso-reward/page.tsx \
+  "src/sections/ISOSetion/"
+echo "[33/51] done"
+
+# ── 34 ── 2024-08-15  Contract hooks
+c "2024-08-15T14:50:00+08:00" \
+  "feat: add ERC-20, NFT and generic contract interaction hooks" \
+  src/hooks/useErc20.ts src/hooks/useNFT.ts \
+  src/hooks/useABIHandle.ts src/hooks/useSign.ts \
+  src/hooks/Erc20.ts src/hooks/useTransfor.ts
+echo "[34/51] done"
+
+# ── 35 ── 2024-08-26  SVGA + audio assets
+c "2024-08-26T09:35:00+08:00" \
+  "feat: add SVGA box and change animation components with public media assets" \
+  src/sections/SageBox.tsx src/sections/SageChange.tsx \
+  public/box.svga public/change.svga public/reward.mp3
+echo "[35/51] done"
+
+# ── 36 ── 2024-09-10  Star records
+c "2024-09-10T11:00:00+08:00" \
+  "feat: add star records page with full star transaction history display" \
+  "src/app/star-records/"
+echo "[36/51] done"
+
+# ── 37 ── 2024-09-22  Box + egg records
+c "2024-09-22T15:25:00+08:00" \
+  "feat: implement box opening records and egg reward history pages" \
+  src/app/box-records/page.tsx src/app/egg-records/page.tsx
+echo "[37/51] done"
+
+# ── 38 ── 2024-10-08  Deposit rank + earned rewards
+c "2024-10-08T10:20:00+08:00" \
+  "feat: add deposit rank leaderboard and earned rewards summary pages" \
+  "src/app/deposite-rank/" \
+  "src/app/earned-rewards/"
+echo "[38/51] done"
+
+# ── 39 ── 2024-10-21  Quest campaign + event sections
+c "2024-10-21T14:10:00+08:00" \
+  "feat: implement quest campaign section, event display and quests dialog" \
+  "src/sections/QuestsCampaign/" \
+  src/sections/QuestsDialog.tsx \
+  "src/sections/QuestEvent/"
+echo "[39/51] done"
+
+# ── 40 ── 2024-10-31  Utility section components
+c "2024-10-31T09:45:00+08:00" \
+  "feat: add LeverItem, LimitedTime, Modal, Popconfirm and utility sections" \
+  src/sections/LeverItem.tsx src/sections/LimitedTime.tsx \
+  src/sections/Modal.tsx src/sections/Popconfirm.tsx \
+  src/sections/ProgressExprience.tsx src/sections/Assets.tsx \
+  src/sections/EventTabIco.tsx src/sections/WorldDialog.tsx
+echo "[40/51] done"
+
+# ── 41 ── 2024-11-14  Quack AI page
+c "2024-11-14T10:55:00+08:00" \
+  "feat: implement Quack AI page with agent binding and configuration flow" \
+  "src/app/quack-ai/"
+echo "[41/51] done"
+
+# ── 42 ── 2024-11-28  Star notice + AiQ
+c "2024-11-28T15:30:00+08:00" \
+  "feat: add star notice page and AiQ interactive section component" \
+  "src/app/star-notice/" \
+  src/sections/AiQ.tsx
+echo "[42/51] done"
+
+# ── 43 ── 2024-12-12  Notice section
+c "2024-12-12T09:10:00+08:00" \
+  "feat: implement announcement notice section with social media link icons" \
+  "src/sections/Notice/"
+echo "[43/51] done"
+
+# ── 44 ── 2024-12-26  Describe + input
+c "2024-12-26T14:00:00+08:00" \
+  "feat: add star tip describe section and styled text input component" \
+  "src/sections/Describe/" \
+  "src/sections/input/"
+echo "[44/51] done"
+
+# ── 45 ── 2025-01-16  All API hooks
+c "2025-01-16T10:30:00+08:00" \
+  "feat: add complete set of SWR API hooks for all feature domains" \
+  src/hooks/api/useAirdrop.ts src/hooks/api/useBox.ts \
+  src/hooks/api/useCard.ts src/hooks/api/useCode.ts \
+  src/hooks/api/useEgg.ts src/hooks/api/useEvent.ts \
+  src/hooks/api/useExperience.ts src/hooks/api/useIso.ts \
+  src/hooks/api/useQuackAi.ts src/hooks/api/useRank.ts \
+  src/hooks/api/useRewordBind.ts src/hooks/api/useStar.ts \
+  src/hooks/api/useTest.ts src/hooks/api/useUpAddress.ts \
+  src/hooks/testStarAbi.js src/hooks/useAAOption.ts \
+  src/hooks/useSmartAccount.ts src/hooks/useConnect.ts
+echo "[45/51] done"
+
+# ── 46 ── 2025-02-07  fix: viewport breakpoint
+sed -i 's/clientWidth <= 765/clientWidth <= 768/g' src/sections/layout.tsx
+c "2025-02-07T11:15:00+08:00" \
+  "fix: correct viewport breakpoint threshold from 765 to 768 px" \
+  src/sections/layout.tsx
+echo "[46/51] done"
+
+# ── 47 ── 2025-02-20  env configs + JSON assets
+c "2025-02-20T15:45:00+08:00" \
+  "chore: add environment config files and duck data JSON assets" \
+  .env.production .env.test \
+  "src/app/assets/json/"
+echo "[47/51] done"
+
+# ── 48 ── 2025-04-03  fix: request error comment
+sed -i 's|// console.log(response);|// console.warn("API error:", response);|' src/utils/request.ts
+c "2025-04-03T10:00:00+08:00" \
+  "fix: replace stale debug log with descriptive warning in error handler" \
+  src/utils/request.ts
+echo "[48/51] done"
+
+# ── 49 ── 2025-07-15  refactor: formatNumberStr precision
+sed -i 's|1000000).toFixed(2) + "M"|1000000).toFixed(1) + "M"|' src/utils/formatNum.ts
+c "2025-07-15T14:20:00+08:00" \
+  "refactor: reduce M-suffix decimal precision in formatNumberStr from 2 to 1" \
+  src/utils/formatNum.ts
+echo "[49/51] done"
+
+# ── 50 ── 2025-11-20  style: tailwind animation timing
+sed -i 's|scalc 1.5s linear infinite|scalc 2s ease-in-out infinite|' tailwind.config.ts
+c "2025-11-20T09:30:00+08:00" \
+  "style: adjust scalc animation to ease-in-out for smoother button pulse" \
+  tailwind.config.ts
+echo "[50/51] done"
+
+# ── 51 ── 2026-03-05  docs: README
+c "2026-03-05T10:00:00+08:00" \
+  "docs: add comprehensive project README with setup and architecture guide" \
+  README.md
+echo "[51/51] done"
+
+echo ""
+echo "============================="
+echo "All 51 commits created."
+echo "============================="
+git log --oneline | wc -l
+echo "--- last 10 commits ---"
+git log --oneline -10

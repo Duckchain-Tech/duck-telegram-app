@@ -38,3 +38,44 @@ function EggRecordsItem(props: EggItem) {
     </div>
   );
 }
+function EggRecordsSkeleton() {
+  return (
+    <div className="py-2 border-b border-white/10 font-[EXO2] flex flex-col gap-2">
+      <div className="flex justify-between items-center">
+        <div className="w-10 h-5 rounded bg-white/10 animate-pulse" />
+        <div className="w-20 h-5 rounded bg-white/10 animate-pulse" />
+      </div>
+      <div className="flex justify-between items-center ">
+        <div className="w-20 h-5 rounded bg-white/10 animate-pulse" />
+        <div className="w-10 h-5 rounded bg-white/10 animate-pulse" />
+      </div>
+    </div>
+  );
+}
+export default function EggRecords() {
+  const { data, isLoading } = useEggRecords();
+  // console.log(data);
+  return (
+    <div className="min-h-screen font-[EXO2] relative flex flex-col  items-center bg-[#090909] py-5 px-6 text-white ">
+      <h2 className="font-bold text-lg mb-4">Eggs Activity Log</h2>
+      <div className="flex flex-col gap-2 w-full">
+        {isLoading ? (
+          <>
+            <EggRecordsSkeleton />
+            <EggRecordsSkeleton />
+            <EggRecordsSkeleton />
+            <EggRecordsSkeleton />
+          </>
+        ) : !data ? (
+          <Error />
+        ) : data?.length === 0 ? (
+          <Empty />
+        ) : (
+          data?.map((item, index) => {
+            return <EggRecordsItem {...item} key={index} />;
+          })
+        )}
+      </div>
+    </div>
+  );
+}

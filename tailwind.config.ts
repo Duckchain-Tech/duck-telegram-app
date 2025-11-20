@@ -7,8 +7,8 @@ const config: Config = {
       fontFamily: {},
       backgroundImage: {},
       animation: {
-        scalc: "scalc 1.5s linear infinite",
-        event_scalc: "event_scalc 1.5s linear infinite",
+        scalc: "scalc 2s ease-in-out infinite",
+        event_scalc: "event_scalc 2s ease-in-out infinite",
         opacity_l: "opacity_l 1.5s linear infinite",
         opacity_r: "opacity_r 1.5s linear infinite",
         // opacity: "opacity 3s linear forwards",

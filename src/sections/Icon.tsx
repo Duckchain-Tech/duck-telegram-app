@@ -35,3 +35,49 @@ export interface TokenType {
   children?: React.ReactNode;
   onClick?: () => void;
 }
+export function Token({
+  className,
+  iconClass,
+  icon,
+  name,
+  children,
+  onClick,
+}: TokenType) {
+  return (
+    <div
+      className={twMerge(
+        "flex items-center gap-2 font-DinPro text-lg font-bold",
+        className,
+        "leading-none"
+      )}
+      onClick={onClick}
+    >
+      {children}
+
+      <img className={twMerge("w-6", iconClass)} src={icon} alt="" />
+      {typeof name === "string" ? <div>{name}</div> : name}
+    </div>
+  );
+}
+export function IconText({
+  label,
+  ico,
+  icoClass,
+  className,
+}: {
+  label: string;
+  ico: string;
+  icoClass?: string;
+  className?: string;
+}) {
+  return (
+    <span className="inline-flex align-bottom">
+      <Icon
+        label={label}
+        icon={ico}
+        iconClass={twMerge("w-4", icoClass)}
+        className={twMerge("ml-1  text-[#FFDA00]  font-semibold", className)}
+      />
+    </span>
+  );
+}

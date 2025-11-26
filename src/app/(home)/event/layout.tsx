@@ -18,3 +18,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       if (data.wallet) {
         setShow(false);
       } else {
+        setShow(true);
+      }
+    }
+  }, [data]);
+  return (
+    <div className="font-[EXO2]">
+      {children}
+      <EventTab />
+      {/* <ConnectWallet
+        title="Select Reward Wallet"
+        show={isFirst ? show : false}
+        onClose={() => {
+          setIsFirst(false);
+          setShow(false);
+        }}
+        walletInclude={["okx", "tomo"]}
+        isReword={true}
+      /> */}
+    </div>
+  );
+}
